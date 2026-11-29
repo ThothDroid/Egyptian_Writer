@@ -46,7 +46,9 @@ public class VocabFileMaster extends FileMaster {
     public static final String XML_TAG_DESCRIPTION = "description";
     public static final String XML_TAG_SETTINGS = "settings";
     public static final String XML_ATTR_LEARN_DESCRIPTION = "learnDescription";
-    public static final String XML_TAG_WORD = "hieroglyphicWord";
+    public static final String XML_TAG_HIEROGLYPHS = "hieroglyphs";
+    public static final String XML_TAG_VARIANT = "variant";
+    public static final String XML_TAG_TRANSLATION = "translation";
 
     // Because for utility I want to keep both constructors
     @SuppressWarnings("unused")

@@ -70,7 +70,7 @@ public class WordCardViewFragment extends Fragment {
     public void setCard(WordCard card){
         this.card = card;
         if (binding != null) {
-            wordView.setMdCText(card.getWord());
+            wordView.setMdCText(card.getHieroglyphs().get(0));
         }
     }
 
