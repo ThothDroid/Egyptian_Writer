@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blueapps.egyptianwriter.databinding.FragmentWordCardViewBinding;
@@ -62,6 +63,7 @@ public class WordCardViewFragment extends Fragment {
         recyclerView = binding.hieroglyphs;
 
         // init RecyclerView
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(new WordViewAdapter(card.getHieroglyphs()));
 
         // Set card data
