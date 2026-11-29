@@ -50,13 +50,13 @@ public class WordCard extends Card implements Parcelable {
         }
 
         Node transcriptionNode = element.getElementsByTagName(XML_TAG_TRANSCRIPTION).item(0);
-        transcription = getChildString(transcriptionNode);
+        if (transcriptionNode != null) transcription = getChildString(transcriptionNode);
 
         Node translationNode = element.getElementsByTagName(XML_TAG_TRANSLATION).item(0);
-        translation = getChildString(translationNode);
+        if (translationNode != null) translation = getChildString(translationNode);
 
         Node descriptionNode = element.getElementsByTagName(XML_TAG_DESCRIPTION).item(0);
-        description = getChildString(descriptionNode);
+        if (descriptionNode != null) description = getChildString(descriptionNode);
 
     }
 
