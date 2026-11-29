@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment;
 
 import com.blueapps.egyptianwriter.databinding.FragmentWordCardViewBinding;
 import com.blueapps.egyptianwriter.editor.vocab.cards.WordCard;
+import com.blueapps.glpyhconverter.GlyphConverter;
 import com.blueapps.thoth.ThothView;
 
 public class WordCardViewFragment extends Fragment {
@@ -70,7 +71,7 @@ public class WordCardViewFragment extends Fragment {
     public void setCard(WordCard card){
         this.card = card;
         if (binding != null) {
-            wordView.setMdCText(card.getHieroglyphs().get(0));
+            wordView.setGlyphXText(GlyphConverter.convertToGlyphXDocument(card.getHieroglyphs().get(0).trim()));
         }
     }
 
