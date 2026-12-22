@@ -101,5 +101,14 @@ Some changes in build files for FDroid
     - Added `getSignPathData()` method to get the path data of a sign by its Gardiner code or phonetics.
     - Changed the `getSignPathData()` method to return a `SvgData` object instead of a `String`. The `SvgData` object contains the path data, width, and height of the sign.
     - Renamed `getSignPathData()` to `getSvgData()`
+### 22.12.2026@0.1.2
+- gradle and dependency update
+- make `ZoomLayout` ready for `RTL` layout
+- 5 new languages added!
+  - Arabic
+  - French
+  - Polish
+  - Russian
+  - Spanish
 ### latest Version
-`24.08.2026@0.1.1`
+`22.12.2026@0.1.2`
