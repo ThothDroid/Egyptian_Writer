@@ -243,17 +243,17 @@ public class GroupEditor extends View {
 
         // move active space to the top
         if (activeSpace == SPACE_HIGH) {
-            drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
-            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
             drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
+            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
+            drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
         } else if (activeSpace == SPACE_SQUARE) {
-            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
-            drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
             drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
+            drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
+            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
         } else {
-            drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
-            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
             drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
+            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
+            drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
         }
     }
 
