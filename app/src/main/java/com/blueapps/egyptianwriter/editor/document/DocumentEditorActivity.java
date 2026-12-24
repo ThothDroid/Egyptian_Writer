@@ -4,6 +4,7 @@ import static com.blueapps.egyptianwriter.editor.document.EditorViewModel.MODE_R
 import static com.blueapps.egyptianwriter.editor.document.EditorViewModel.MODE_WRITE;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -176,12 +177,27 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         transaction.commit();
 
         background.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-            // Set up height of EditText
-            int height = background.getHeight();
+            int orientation = getResources().getConfiguration().orientation;
+            if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                // In landscape
+                expandableLayout.setOrientation(ExpandableLayout.HORIZONTAL);
 
-            ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) expandableLayout.getLayoutParams();
-            lp.height = (int) (height * 0.5);
-            expandableLayout.setLayoutParams(lp);
+                // Set up width of EditText
+                int width = background.getWidth();
+
+                ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) expandableLayout.getLayoutParams();
+                lp.width = (int) (width * 0.5);
+                expandableLayout.setLayoutParams(lp);
+            } else {
+                // In portrait
+                expandableLayout.setOrientation(ExpandableLayout.VERTICAL);
+                // Set up height of EditText
+                int height = background.getHeight();
+
+                ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) expandableLayout.getLayoutParams();
+                lp.height = (int) (height * 0.5);
+                expandableLayout.setLayoutParams(lp);
+            }
         });
 
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();
