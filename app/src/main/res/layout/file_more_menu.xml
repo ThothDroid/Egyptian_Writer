@@ -5,6 +5,7 @@
     android:layout_height="wrap_content">
 
     <LinearLayout
+        android:id="@+id/container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
@@ -23,7 +24,7 @@
         <TextView
             android:id="@+id/export"
             style="@style/menu_item_normal"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="1dp"
             android:background="@drawable/menu_item_top_background"
@@ -53,7 +54,7 @@
         <TextView
             android:id="@+id/delete"
             style="@style/menu_item_warning"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="1dp"
             android:background="@drawable/menu_item_bottom_background"

@@ -5,6 +5,8 @@ import android.graphics.drawable.ColorDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -43,7 +45,28 @@ public class FileMenu {
         popupWindow.setAnimationStyle(R.style.popup_window_animation);
 
         popupWindow.setBackgroundDrawable(new ColorDrawable());
-        
+
+        binding.container.post(() -> {
+            int maxWidth = 0;
+
+            for (int i=0; i < binding.container.getChildCount(); i++){
+                View child = binding.container.getChildAt(i);
+                if (child.getWidth() > maxWidth) {
+                    maxWidth = child.getWidth();
+                }
+            }
+
+            binding.container.getLayoutParams().width = (int) (maxWidth + TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 3, context.getResources().getDisplayMetrics()));
+            binding.container.requestLayout();
+
+
+            for (int i = 0; i < binding.container.getChildCount(); i++){
+                View child = binding.container.getChildAt(i);
+                child.getLayoutParams().width = LinearLayout.LayoutParams.MATCH_PARENT;
+                child.requestLayout();
+            }
+        });
+
         binding.export.setOnClickListener(view -> {
             for (FileMenuListener listener: listeners){
                 listener.OnExport();
