@@ -67,7 +67,7 @@ public class StandardPopup implements TextWatcher {
         popupWindow.setContentView(binding.getRoot());
         popupWindow.setAnimationStyle(R.style.popup_window_animation);
 
-        adaptMaxWidth(context, binding.getRoot(), binding.popupContainer, 400); // Set max width of popup to 400dp
+        adaptMaxWidth(context, binding.popupContainer, binding.popupContainer, 500); // Set max width of popup to 500dp
 
         // Customize popup
         if (mode == MODE_ENTER_FILENAME){

@@ -10,8 +10,9 @@ public class MaxWidthAdapter {
         container.post(() -> {
             int measuredWidth = view.getWidth();
             int maxWidthPx = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, maxWidthDp, context.getResources().getDisplayMetrics());
-            if (measuredWidth < maxWidthPx) {
+            if (measuredWidth > maxWidthPx) {
                 view.getLayoutParams().width = maxWidthPx;
+                view.requestLayout();
             }
         });
     }
