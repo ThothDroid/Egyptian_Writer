@@ -1,5 +1,7 @@
 package com.blueapps.egyptianwriter.issuecenter;
 
+import static com.blueapps.egyptianwriter.layoutadapter.MaxWidthAdapter.adaptMaxWidth;
+
 import android.content.Context;
 import android.os.Build;
 import android.text.Editable;
@@ -14,6 +16,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.blueapps.egyptianwriter.R;
 import com.blueapps.egyptianwriter.databinding.StandardPopupBinding;
+import com.blueapps.egyptianwriter.layoutadapter.MaxWidthAdapter;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.math.NumberUtils;
@@ -26,7 +29,7 @@ import java.util.regex.Pattern;
 public class StandardPopup implements TextWatcher {
 
     StandardPopupBinding binding;
-    private int mode = MODE_ENTER_FILENAME;
+    private int mode;
 
     ArrayList<String> fileNames = new ArrayList<>();
     private PopupWindow popupWindow;
@@ -63,6 +66,8 @@ public class StandardPopup implements TextWatcher {
         popupWindow.setFocusable(true);
         popupWindow.setContentView(binding.getRoot());
         popupWindow.setAnimationStyle(R.style.popup_window_animation);
+
+        adaptMaxWidth(context, binding.getRoot(), binding.popupContainer, 400); // Set max width of popup to 400dp
 
         // Customize popup
         if (mode == MODE_ENTER_FILENAME){
