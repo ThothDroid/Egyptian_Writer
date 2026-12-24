@@ -6,6 +6,7 @@ import android.view.View;
 import com.blueapps.egyptianwriter.R;
 import com.blueapps.egyptianwriter.issuecenter.Issue;
 import com.blueapps.glpyhconverter.GlyphConverter;
+import com.blueapps.glpyhconverter.toglyphx.exceptions.MdCParseException;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -14,7 +15,6 @@ import org.w3c.dom.NodeList;
 import org.w3c.dom.Text;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
-import org.xml.sax.SAXParseException;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -53,14 +53,16 @@ public class FileMaster {
     private String mdc = "";
 
     // Constants
+    public static final float DOCUMENT_VERSION_CODE = 1.0f;
     // XML
     public static final String ROOT_TAG_GLYPHX = "ancientText";
+    public static final String ATTR_VERSION = "version";
     public static final String ROOT_TAG_DOCUMENT = "ancientDocument";
     public static final String TAG_NAME_GLYPHX = "ancientText";
     public static final String TAG_NAME_MDC = "mdc";
     public static final String TAG_NAME_SETTINGS = "settings";
     public static final String TAG_NAME_ITEM = "item";
-    public static final String ATTR_NAME = "name";
+    public static final String ATTR_TYPE = "type";
 
 
     public FileMaster(Activity context, View anchor, File file){
@@ -235,8 +237,6 @@ public class FileMaster {
             listener.onSettingsChanged(this.settings);
         }
 
-        String test = DocumentToString(settings);
-
         // Apply changes to file
         applyContentToDocument();
         new Thread(new FileChanger(file, rootDocument)).start();
@@ -270,6 +270,10 @@ public class FileMaster {
         this.listeners.add(listener);
     }
 
+    public void clearFileListeners(){
+        this.listeners.clear();
+    }
+
     private void changeGlyphXWithMdC(){
         new Thread(() -> {
             // calculate glyphx
@@ -290,6 +294,11 @@ public class FileMaster {
             } else {
                 try {
                     this.glyphX = GlyphConverter.convertToGlyphXDocument(this.mdc);
+                } catch (MdCParseException e){
+                    for (FileListener listener: listeners){
+                        listener.onMdCError();
+                    }
+                    e.printStackTrace();
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -309,6 +318,9 @@ public class FileMaster {
             rootDocument = docBuilder.newDocument();
 
             Element rootElement = rootDocument.createElement(ROOT_TAG_DOCUMENT);
+
+            // Version
+            rootElement.setAttribute(ATTR_VERSION, String.valueOf(DOCUMENT_VERSION_CODE));
 
             // children
             // Settings

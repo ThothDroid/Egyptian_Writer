@@ -1,10 +1,8 @@
 package com.blueapps.egyptianwriter.editor.document.properties;
 
-import static com.blueapps.egyptianwriter.editor.document.properties.PropertiesManager.VERTICAL_ORIENTATION_MAP;
-import static com.blueapps.egyptianwriter.editor.document.properties.PropertiesManager.WRITING_DIRECTION_MAP;
-import static com.blueapps.egyptianwriter.editor.document.properties.PropertiesManager.WRITING_LAYOUT_MAP;
-
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
@@ -15,19 +13,19 @@ import android.widget.ImageButton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.util.TypedValueCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.blueapps.egyptianwriter.databinding.FragmentSettingsBinding;
+import com.blueapps.egyptianwriter.CheckableImageButton;
+import com.blueapps.egyptianwriter.databinding.FragmentPropertiesBinding;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Objects;
 
-public class PropertiesFragment extends Fragment {
+public class PropertiesFragment extends Fragment implements TextWatcher {
 
-    private FragmentSettingsBinding binding;
-
+    private FragmentPropertiesBinding binding;
     private PropertiesManager propertiesManager;
 
     // Views
@@ -38,12 +36,16 @@ public class PropertiesFragment extends Fragment {
     private EnumSettings verticalOrientation;
     private EnumSettings writingDirection;
 
+    // Constants
+    public static final String ERROR_WRONG_FORMAT = "Input must be a number!";
+    public static final String ERROR_WRONG_RANGE = "Input must be between %d and %d!";
+
 
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        binding = FragmentSettingsBinding.inflate(inflater, container, false);
+        binding = FragmentPropertiesBinding.inflate(inflater, container, false);
 
         // Get ViewModel
         propertiesManager = new ViewModelProvider(getActivity()).get(PropertiesManager.class);
@@ -53,74 +55,89 @@ public class PropertiesFragment extends Fragment {
         textSizeIncrease = binding.textSizeIncrease;
         textSizeDecrease = binding.textSizeDecrease;
 
-        // Init Enums
-        writingLayout = new EnumSettings(new ArrayList<>(Arrays.asList(binding.writingLayoutLines, binding.writingLayoutColumns)));
-        verticalOrientation = new EnumSettings(new ArrayList<>(Arrays.asList(binding.verticalOrientationTop, binding.verticalOrientationMiddle, binding.verticalOrientationBottom)));
-        writingDirection = new EnumSettings(new ArrayList<>(Arrays.asList(binding.writingDirectionLtr, binding.writingDirectionRtl)));
+        // textSize
+        Handler handler = new Handler(Looper.getMainLooper());
+        editTextSize.setText((String.valueOf(propertiesManager.getTextSize().getValue())));
 
-        // Set initial values
-        binding.verticalOrientationTop.setChecked(Objects.equals(propertiesManager.getVerticalOrientation().getValue(), VERTICAL_ORIENTATION_MAP.get("TOP")));
-        binding.verticalOrientationMiddle.setChecked(Objects.equals(propertiesManager.getVerticalOrientation().getValue(), VERTICAL_ORIENTATION_MAP.get("MIDDLE")));
-        binding.verticalOrientationBottom.setChecked(Objects.equals(propertiesManager.getVerticalOrientation().getValue(), VERTICAL_ORIENTATION_MAP.get("BOTTOM")));
+        textSizeIncrease.setOnClickListener(view -> {
+            String sTextSize = String.valueOf(editTextSize.getText());
+            new Thread(() -> {
+                try {
+                    int textSize = Integer.parseInt(sTextSize);
+                    if (textSize < 999){
+                        textSize++;
+                        final int finalTextSize = textSize;
+                        handler.post(() -> editTextSize.setText(String.valueOf(finalTextSize)));
+                    } else {
+                        if (textSize != 999) wrongFormat(String.format(ERROR_WRONG_RANGE, 0, 1000));
+                    }
+                } catch (NumberFormatException e) {
+                    e.printStackTrace();
+                    wrongFormat(ERROR_WRONG_FORMAT);
+                }
+            }).start();
+        });
 
-        binding.writingLayoutLines.setChecked(Objects.equals(propertiesManager.getWritingLayout().getValue(), WRITING_LAYOUT_MAP.get("LINES")));
-        binding.writingLayoutColumns.setChecked(Objects.equals(propertiesManager.getWritingLayout().getValue(), WRITING_LAYOUT_MAP.get("COLUMNS")));
+        textSizeDecrease.setOnClickListener(view -> {
+            String sTextSize = String.valueOf(editTextSize.getText());
+            new Thread(() -> {
+                try {
+                    int textSize = Integer.parseInt(sTextSize);
+                    if (textSize > 1){
+                        textSize--;
+                        final int finalTextSize = textSize;
+                        handler.post(() -> editTextSize.setText(String.valueOf(finalTextSize)));
+                    } else {
+                        if (textSize != 1) wrongFormat(String.format(ERROR_WRONG_RANGE, 0, 1000));
+                    }
+                } catch (NumberFormatException e) {
+                    e.printStackTrace();
+                    wrongFormat(ERROR_WRONG_FORMAT);
+                }
+            }).start();
+        });
 
-        binding.writingDirectionLtr.setChecked(Objects.equals(propertiesManager.getWritingDirection().getValue(), WRITING_DIRECTION_MAP.get("LTR")));
-        binding.writingDirectionRtl.setChecked(Objects.equals(propertiesManager.getWritingDirection().getValue(), WRITING_DIRECTION_MAP.get("RTL")));
+        editTextSize.addTextChangedListener(this);
 
-        writingLayout.initListeners();
+        // VerticalOrientation
+        verticalOrientation = new EnumSettings(new ArrayList<>(Arrays.asList(
+                binding.verticalOrientationTop, binding.verticalOrientationMiddle, binding.verticalOrientationBottom)));
         verticalOrientation.initListeners();
+        verticalOrientation.selectItem(propertiesManager.getVerticalOrientation().getValue());
+        verticalOrientation.addListener(index -> propertiesManager.setVerticalOrientation(index));
+
+        // WritingLayout
+        writingLayout = new EnumSettings(new ArrayList<>(Arrays.asList(
+                binding.writingLayoutLines, binding.writingLayoutColumns)));
+        writingLayout.initListeners();
+        writingLayout.selectItem(propertiesManager.getWritingLayout().getValue());
+        writingLayout.addListener(index -> propertiesManager.setWritingLayout(index));
+
+        // WritingDirection
+        writingDirection = new EnumSettings(new ArrayList<>(Arrays.asList(
+                binding.writingDirectionLtr, binding.writingDirectionRtl)));
         writingDirection.initListeners();
-
-        textSizeIncrease.setOnClickListener((view) -> {
-            new Thread(() -> {
-                String value = String.valueOf(propertiesManager.increaseTextSize());
-                getActivity().runOnUiThread(() -> editTextSize.setText(value));
-            }).start();
-        });
-
-        textSizeDecrease.setOnClickListener((view) -> {
-            new Thread(() -> {
-                String value = String.valueOf(propertiesManager.decreaseTextSize());
-                getActivity().runOnUiThread(() -> editTextSize.setText(value));
-            }).start();
-        });
-
-        editTextSize.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void afterTextChanged(Editable editable) {
-
-            }
-
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                new Thread(() -> {
-                    String number = String.valueOf(charSequence);
-                    try {
-                        int numberInt = Integer.parseInt(number);
-                        propertiesManager.setTextSize(numberInt);
-                    } catch (NumberFormatException ignored) {}
-                }).start();
-            }
-        });
-
-        writingLayout.addListener((index -> {
-            propertiesManager.setWritingLayout(index);
-        }));
-        verticalOrientation.addListener((index -> {
-            propertiesManager.setVerticalOrientation(index);
-        }));
-        writingDirection.addListener((index -> {
-            propertiesManager.setWritingDirection(index);
-        }));
+        writingDirection.selectItem(propertiesManager.getWritingDirection().getValue());
+        writingDirection.addListener(index -> propertiesManager.setWritingDirection(index));
 
         return binding.getRoot();
+    }
+
+    private void wrongFormat(String message){
+        Handler handler = new Handler(Looper.getMainLooper());
+        handler.post(() -> {
+            textSizeIncrease.setVisibility(View.INVISIBLE);
+            textSizeDecrease.setVisibility(View.INVISIBLE);
+            editTextSize.setError(message);
+        });
+    }
+
+    private void rightFormat(){
+        Handler handler = new Handler(Looper.getMainLooper());
+        handler.post(() -> {
+            textSizeIncrease.setVisibility(View.VISIBLE);
+            textSizeDecrease.setVisibility(View.VISIBLE);
+        });
     }
 
     @Override
@@ -129,4 +146,31 @@ public class PropertiesFragment extends Fragment {
         binding = null;
     }
 
+    @Override
+    public void afterTextChanged(Editable editable) {
+        new Thread(() -> {
+            try {
+                int textSize = Integer.parseInt(editable.toString());
+                if (textSize > 0 && textSize < 1000) {
+                    propertiesManager.setTextSize(textSize);
+                    rightFormat();
+                } else {
+                    wrongFormat(String.format(ERROR_WRONG_RANGE, 0, 1000));
+                }
+            } catch (NumberFormatException e) {
+                e.printStackTrace();
+                wrongFormat(ERROR_WRONG_FORMAT);
+            }
+        }).start();
+    }
+
+    @Override
+    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+    }
+
+    @Override
+    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+    }
 }

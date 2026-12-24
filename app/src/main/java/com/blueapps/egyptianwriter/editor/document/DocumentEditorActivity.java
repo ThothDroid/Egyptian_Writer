@@ -4,7 +4,9 @@ import static com.blueapps.egyptianwriter.editor.document.EditorViewModel.MODE_R
 import static com.blueapps.egyptianwriter.editor.document.EditorViewModel.MODE_WRITE;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
+import android.os.Handler;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.util.TypedValue;
@@ -17,11 +19,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.graphics.Insets;
+import androidx.core.util.TypedValueCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.blueapps.egyptianwriter.CheckableImageButton;
@@ -31,6 +35,8 @@ import com.blueapps.egyptianwriter.databinding.ActivityDocumentEditorBinding;
 import com.blueapps.egyptianwriter.editor.document.edit.EditFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesManager;
+import com.blueapps.glpyhconverter.GlyphConverter;
+import com.blueapps.glpyhconverter.toglyphx.exceptions.MdCParseException;
 import com.blueapps.thoth.ThothListener;
 import com.blueapps.thoth.ThothView;
 import com.otaliastudios.zoom.ZoomLayout;
@@ -58,6 +64,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private TextView documentTitle;
     private ImageButton buttonBack;
     private ImageButton buttonMode;
+    private ConstraintLayout warningContainer;
     private ThothView thothView;
     private ExpandableLayout expandableLayout;
     private ConstraintLayout background;
@@ -102,6 +109,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         documentTitle = binding.documentTitle;
         buttonBack = binding.buttonBack;
         buttonMode = binding.buttonMode;
+        warningContainer = binding.warningContainer;
         thothView = binding.glyphXView;
         expandableLayout = binding.editorExpandLayout;
         background = binding.editorContainer;
@@ -137,6 +145,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         }
 
         viewModel.setFileMaster(new FileMaster(this, root, filename));
+        viewModel.getFileMaster().clearFileListeners(); // On each OnCreate a new listener is added, which leads to a lot of junk
         viewModel.getFileMaster().addFileListener(new FileListener() {
             @Override
             public void onGlyphXChanged(Document GlyphX) {
@@ -149,7 +158,18 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
             @Override
             public void onMdCChanged(String mdc) {
+                Handler handler = new Handler(getMainLooper());
+                handler.post(() -> {
+                    if(warningContainer != null) warningContainer.setVisibility(View.INVISIBLE);
+                });
+            }
 
+            @Override
+            public void onMdCError() {
+                Handler handler = new Handler(getMainLooper());
+                handler.post(() -> {
+                    if(warningContainer != null) warningContainer.setVisibility(View.VISIBLE);
+                });
             }
 
             @Override
@@ -157,6 +177,17 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
             }
         });
+        // Check MdC validity
+        String MdC = viewModel.getFileMaster().getMdc();
+        try {
+            GlyphConverter.convertToGlyphXDocument(MdC);
+            warningContainer.setVisibility(View.INVISIBLE);
+        } catch (MdCParseException e){
+            warningContainer.setVisibility(View.VISIBLE);
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         propertiesManager.extractData(this);
 
         try {
@@ -173,12 +204,27 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         transaction.commit();
 
         background.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-            // Set up height of EditText
-            int height = background.getHeight();
+            int orientation = getResources().getConfiguration().orientation;
+            if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                // In landscape
+                expandableLayout.setOrientation(ExpandableLayout.HORIZONTAL);
 
-            ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) expandableLayout.getLayoutParams();
-            lp.height = (int) (height * 0.5);
-            expandableLayout.setLayoutParams(lp);
+                // Set up width of EditText
+                int width = background.getWidth();
+
+                ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) expandableLayout.getLayoutParams();
+                lp.width = (int) (width * 0.5);
+                expandableLayout.setLayoutParams(lp);
+            } else {
+                // In portrait
+                expandableLayout.setOrientation(ExpandableLayout.VERTICAL);
+                // Set up height of EditText
+                int height = background.getHeight();
+
+                ConstraintLayout.LayoutParams lp = (ConstraintLayout.LayoutParams) expandableLayout.getLayoutParams();
+                lp.height = (int) (height * 0.5);
+                expandableLayout.setLayoutParams(lp);
+            }
         });
 
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();
@@ -186,11 +232,28 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         imageButtonGroup.addImageButton(buttonSettings);
         imageButtonGroup.addImageButtonListener(this);
 
+        // TODO update THOTH Library and remove line:
+        thothView.setWritingDirection(propertiesManager.getWritingDirection().getValue());
+
         // Update ThothView
-        propertiesManager.getTextSize().observe(this, integer -> thothView.setTextSize((int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, integer, displayMetrics)));
-        propertiesManager.getWritingLayout().observe(this, integer -> thothView.setWritingLayout(integer));
-        propertiesManager.getVerticalOrientation().observe(this, integer -> thothView.setVerticalOrientation(integer));
-        propertiesManager.getWritingDirection().observe(this, integer -> thothView.setWritingDirection(integer));
+        propertiesManager.getTextSize().observe(this, integer -> {
+            thothView.setTextSize((int) TypedValueCompat.spToPx(integer, getResources().getDisplayMetrics()));
+            // TODO update THOTH Library and remove line:
+            thothView.setWritingDirection(propertiesManager.getWritingDirection().getValue());
+        });
+        propertiesManager.getVerticalOrientation().observe(this, integer -> {
+            thothView.setVerticalOrientation(integer);
+            // TODO update THOTH Library and remove line:
+            thothView.setWritingDirection(propertiesManager.getWritingDirection().getValue());
+        });
+        propertiesManager.getWritingLayout().observe(this, integer -> {
+            thothView.setWritingLayout(integer);
+            // TODO update THOTH Library and remove line:
+            thothView.setWritingDirection(propertiesManager.getWritingDirection().getValue());
+        });
+        propertiesManager.getWritingDirection().observe(this, integer -> {
+            thothView.setWritingDirection(integer);
+        });
 
         // init ThothView
         thothView.setSignPadding(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 5, displayMetrics));

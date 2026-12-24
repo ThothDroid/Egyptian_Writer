@@ -9,7 +9,6 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 
 public class FileManager {
 
@@ -17,8 +16,8 @@ public class FileManager {
 
     private ArrayList<FileGridData> files = new ArrayList<>();
     private ArrayList<String> names = new ArrayList<>();
-    private File path;
-    private String suffix;
+    private final File path;
+    private final String suffix;
 
     public FileManager(Context context, String folder, String suffix){
         path = new File(context.getFilesDir() + "/" + folder);
@@ -39,7 +38,7 @@ public class FileManager {
             ArrayList<File> files;
             if (filesArray != null) {
                 // Sort Files in alphabetical order
-                Arrays.sort(filesArray, Comparator.comparing(File::getName));
+                Arrays.sort(filesArray, (first, second) -> first.getName().compareTo(second.getName()));
 
                 files = new ArrayList<>(Arrays.asList(filesArray));
 
@@ -82,6 +81,17 @@ public class FileManager {
             }
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    public void renameFile(String oldName, String newName){
+        if (!path.exists()) {
+            path.mkdir();
+        }
+        File file = new File(this.path, oldName + suffix);
+        File newFile = new File(this.path, newName + suffix);
+        if (file.exists()) {
+            file.renameTo(newFile);
         }
     }
 

@@ -5,6 +5,12 @@
         <item title="Email Address" subtitle="website-tutorials@gmx.de"/>
         <item title="Website" subtitle="https://github.com/ThothDroid/"/>
     </group>
+    <group title="Contributors:" subtitle="(Sorted alphabetically)">
+        <item title="Andrei Stepanov" subtitle="For the Russian translation of this App"/>
+        <item title="Florent Berthelot" subtitle="For the French translation of this App"/>
+        <item title="HolyPaladin1" subtitle="For the Polish translation of this App"/>
+        <item title="Osama Hasan" subtitle="For the Arabic translation of this App"/>
+    </group>
     <group title="Special Thanks to:" subtitle="Google Play Testers of this App \n(sorted alphabetically)">
         <item title="Adrian Högg"/>
         <item title="Allegra Hettenbach"/>
@@ -24,6 +30,7 @@
     <group title="About this App">
         <item title="Source Code" subtitle="https://github.com/ThothDroid/Egyptian_Writer"/>
         <item title="License" subtitle="GNU GENERAL PUBLIC LICENSE, Version 3"/>
+        <item title="Translate this app" subtitle="https://hosted.weblate.org/engage/egyptian-writer-translation/"/>
     </group>
     <group title="Custom Libraries">
         <item title="MAAT-Library" subtitle="GNU GENERAL PUBLIC LICENSE, Version 3"/>
@@ -41,13 +48,12 @@
         <item title="com.github.cachapa" subtitle="Apache Software License, Version 2.0"/>
         <item title="com.github.madrapps" subtitle="Apache Software License, Version 2.0"/>
         <item title="com.github.ravindu1024" subtitle="Apache Software License, Version 2.0"/>
+        <item title="com.google.android.flexbox" subtitle="Apache Software License, Version 2.0"/>
         <item title="com.google.android.material" subtitle="Apache Software License, Version 2.0"/>
         <item title="com.opencsv" subtitle="Apache Software License, Version 2.0"/>
         <item title="com.otaliastudios:zoomlayout" subtitle="Apache Software License, Version 2.0"/>
         <item title="org.jetbrains.kotlin.android" subtitle="Apache Software License, Version 2.0"/>
         <item title="org.jetbrains.kotlin.plugin.compose" subtitle="Apache Software License, Version 2.0"/>
-        <item title="dev.misono.breaklinelayout.BreakLineLayout" subtitle="Made by Douglas Tian (I used my own fork), No license provided"/>
-        <!-- Link to repository: https://github.com/zerozhiqin/AutoBreakLineLayout/ !-->
         <item title="junit" subtitle="Eclipse Public License - v 2.0"/>
     </group>
     <group title="Fonts">

@@ -12,8 +12,8 @@ android {
         applicationId = "com.blueapps.egyptianwriter.feature_group_editor"
         minSdk = 23
         targetSdk = 37
-        versionCode = 10
-        versionName = "17.02.2026@0.1.0@feature_group_editor"
+        versionCode = 13
+        versionName = "22.12.2026@0.1.2@feature_group_editor"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -55,7 +55,7 @@ dependencies {
     implementation(libs.gridlayout)
     implementation(libs.commons.lang)
     implementation(libs.zoomlayout)
-    //implementation(libs.autobreaklinelayout)
+    implementation(libs.flexbox)
 
     implementation(libs.thoth)
     implementation(libs.maat)
