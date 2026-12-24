@@ -9,7 +9,7 @@ import android.widget.ImageButton;
 
 public class ButtonAdapter {
 
-    public ButtonAdapter(Context context, Button textButton, ImageButton imageButton, View otherView, View container, int padding){
+    public static void adaptButton(Context context, Button textButton, ImageButton imageButton, View otherView, View container, int padding){
         container.post(() -> {
             int measuredWidth = (int) (otherView.getWidth() + textButton.getWidth() + dpToPx(padding, context.getResources().getDisplayMetrics()));
             int fullWidth = container.getWidth();
