@@ -234,22 +234,24 @@ public class GroupEditor extends View {
         }
 
         // Draw highSpace
-        drawSpace(canvas, box.getHighSpace(), SPACE_HIGH);
+        drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
 
         // Draw squareSpace
-        drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE);
+        drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
 
         // Draw wideSpace
-        drawSpace(canvas, box.getWideSpace(), SPACE_WIDE);
+        drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
     }
 
-    private void drawSpace(Canvas canvas, Space space, int spaceName){
+    private void drawSpace(Canvas canvas, Space space, int spaceName, boolean firstBox){
         RectF rect = space.getViewRectF((float) getHeight());
 
         canvas.drawRect(rect, fillPaint);
         canvas.drawRect(rect, borderPaint);
 
-        if (activeSpace == spaceName) {
+        boolean active = (firstBox && (activeBox == 0)) || (!firstBox && activeBox == 1);
+
+        if (activeSpace == spaceName && active) {
             canvas.drawCircle(rect.left, rect.top, 50, fillPaint);
             canvas.drawCircle(rect.left, rect.top, 50, borderPaint);
 
