@@ -152,21 +152,9 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
         wideSpaceY.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_WIDE, VALUE_TYPE_Y));
         wideSpaceSize.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_WIDE, VALUE_TYPE_SIZE));
 
-        vertSpace.setOnClickListener(v -> {
-            Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.crop_9_16_filled);
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            vertSpace.setCompoundDrawables(drawable, null, null, null);
-        });
-        squareSpace.setOnClickListener(v -> {
-            Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.crop_square_filled);
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            squareSpace.setCompoundDrawables(drawable, null, null, null);
-        });
-        wideSpace.setOnClickListener(v -> {
-            Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.crop_16_9_filled);
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            wideSpace.setCompoundDrawables(drawable, null, null, null);
-        });
+        vertSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_9_16_filled, vertSpace));
+        squareSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_square_filled, squareSpace));
+        wideSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_16_9_filled, wideSpace));
 
         // better layout for keyboard
         com.blueapps.thothexampleapp.KeyboardUtils.addKeyboardToggleListener(getActivity(), isVisible -> {
@@ -203,6 +191,12 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
 
         return rootView;
 
+    }
+
+    public void setActiveSpace(int drawableId, TextView textView){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), drawableId);
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        textView.setCompoundDrawables(drawable, null, null, null);
     }
 
     public void updateSpaceTextBox(){
