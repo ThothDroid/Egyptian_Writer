@@ -20,12 +20,12 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.blueapps.egyptianwriter.R;
-import com.blueapps.egyptianwriter.dashboard.filegrid.addfile.AddMenu;
-import com.blueapps.egyptianwriter.dashboard.filegrid.addfile.AddMenuListener;
 import com.blueapps.egyptianwriter.dashboard.filegrid.FileGridAdapter;
 import com.blueapps.egyptianwriter.dashboard.filegrid.FileGridData;
 import com.blueapps.egyptianwriter.dashboard.filegrid.FileListener;
 import com.blueapps.egyptianwriter.dashboard.filegrid.FileManager;
+import com.blueapps.egyptianwriter.dashboard.filegrid.addfile.AddMenu;
+import com.blueapps.egyptianwriter.dashboard.filegrid.addfile.AddMenuListener;
 import com.blueapps.egyptianwriter.databinding.FragmentDocumentBinding;
 import com.blueapps.egyptianwriter.editor.document.DocumentEditorActivity;
 import com.blueapps.egyptianwriter.export.FileResultActivity;
@@ -161,7 +161,7 @@ public class DocumentFragment extends Fragment implements AddMenuListener, FileL
     public void OnCreateFile() {
         getActivity().runOnUiThread(() -> {
 
-            StandardPopup standardPopup = new StandardPopup(getContext(), StandardPopup.MODE_ENTER_FILENAME,
+            StandardPopup standardPopup = new StandardPopup(getContext(), "", StandardPopup.MODE_ENTER_FILENAME,
                     getResources().getString(R.string.new_document_title), null,
                     getResources().getString(R.string.button_cancel),
                     getResources().getString(R.string.button_create));
@@ -177,7 +177,7 @@ public class DocumentFragment extends Fragment implements AddMenuListener, FileL
     @Override
     public void OnDeleteFile(String name) {
 
-        StandardPopup standardPopup = new StandardPopup(getContext(), StandardPopup.MODE_WARNING,
+        StandardPopup standardPopup = new StandardPopup(getContext(), "", StandardPopup.MODE_WARNING,
                 getResources().getString(R.string.delete_document),
                 String.format(getResources().getString(R.string.delete_message_document), name),
                 getResources().getString(R.string.button_cancel),
@@ -186,6 +186,23 @@ public class DocumentFragment extends Fragment implements AddMenuListener, FileL
         standardPopup.setFilename(name);
         standardPopup.show();
 
+    }
+
+    @Override
+    public void OnRenameFile(String name){
+        // Remove current document from forbidden list
+        ArrayList<String> fileNames = fileManager.getNames();
+        fileNames.remove(name);
+
+        StandardPopup standardPopup = new StandardPopup(getContext(), name, StandardPopup.MODE_ENTER_FILENAME,
+                getResources().getString(R.string.rename_document),
+                String.format(getResources().getString(R.string.rename_message_document), name),
+                getResources().getString(R.string.button_cancel),
+                getResources().getString(R.string.button_rename));
+        standardPopup.addFileNames(fileNames);
+        standardPopup.addPopupListener(this);
+        standardPopup.setFilename(name);
+        standardPopup.show();
     }
 
     @Override
@@ -233,16 +250,26 @@ public class DocumentFragment extends Fragment implements AddMenuListener, FileL
     }
 
     @Override
-    public void OnSelected(String name) {
-        fileManager.addFile(name);
-        FileGridAdapter adapter = new FileGridAdapter(getContext(), getDocuments(fileManager), R.layout.document_card);
-        adapter.removeFileListeners();
-        adapter.addFileListener(this);
-        documentGrid.setAdapter(adapter);
+    public void OnSelected(String info, String name) {
+        if (info.isEmpty()) {
+            // add new file
+            fileManager.addFile(name);
+            FileGridAdapter adapter = new FileGridAdapter(getContext(), getDocuments(fileManager), R.layout.document_card);
+            adapter.removeFileListeners();
+            adapter.addFileListener(this);
+            documentGrid.setAdapter(adapter);
+        } else {
+            // rename file
+            fileManager.renameFile(info, name);
+            FileGridAdapter adapter = new FileGridAdapter(getContext(), getDocuments(fileManager), R.layout.document_card);
+            adapter.removeFileListeners();
+            adapter.addFileListener(this);
+            documentGrid.setAdapter(adapter);
+        }
     }
 
     @Override
-    public void OnConfirmed(String name) {
+    public void OnConfirmed(String info, String name) {
         fileManager.deleteFile(name);
         FileGridAdapter adapter = new FileGridAdapter(getContext(), getDocuments(fileManager), R.layout.document_card);
         adapter.removeFileListeners();
