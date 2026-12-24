@@ -70,6 +70,9 @@ public class GroupEditor extends View {
         fillPaintAlpha = new Paint();
         fillPaintAlpha.setStrokeCap(Paint.Cap.ROUND);
         fillPaintAlpha.setStyle(Paint.Style.FILL);
+        fillPaint = new Paint();
+        fillPaint.setStrokeCap(Paint.Cap.ROUND);
+        fillPaint.setStyle(Paint.Style.FILL);
         borderPaint = new Paint();
         borderPaint.setStrokeCap(Paint.Cap.ROUND);
         borderPaint.setStyle(Paint.Style.STROKE);
@@ -238,14 +241,19 @@ public class GroupEditor extends View {
             fillPaintAlpha.setColor(getResources().getColor(R.color.l_group_view_box_fill, getContext().getTheme()));
         }
 
-        // Draw highSpace
-        drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
-
-        // Draw squareSpace
-        drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
-
-        // Draw wideSpace
-        drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
+        if (activeSpace == SPACE_HIGH) {
+            drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
+            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
+            drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
+        } else if (activeSpace == SPACE_SQUARE) {
+            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
+            drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
+            drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
+        } else {
+            drawSpace(canvas, box.getWideSpace(), SPACE_WIDE, firstBox);
+            drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
+            drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
+        }
     }
 
     private void drawSpace(Canvas canvas, Space space, int spaceName, boolean firstBox){
