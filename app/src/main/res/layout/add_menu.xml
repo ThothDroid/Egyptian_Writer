@@ -6,6 +6,7 @@
     android:layout_height="wrap_content">
 
     <LinearLayout
+        android:id="@+id/container"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
@@ -39,7 +40,7 @@
         <TextView
             android:id="@+id/createFile"
             style="@style/menu_item_normal"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:layout_marginBottom="1dp"
             android:background="@drawable/menu_item_bottom_background"

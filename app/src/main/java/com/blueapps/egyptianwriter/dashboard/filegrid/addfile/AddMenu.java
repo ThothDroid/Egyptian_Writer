@@ -5,6 +5,8 @@ import android.graphics.drawable.ColorDrawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -46,6 +48,23 @@ public class AddMenu {
 
         binding.importFile.setText(importText);
         binding.createFile.setText(createText);
+
+        binding.container.post(() -> {
+            int maxWidth = 0;
+
+            for (int i=0; i < binding.container.getChildCount(); i++){
+                View child = binding.container.getChildAt(i);
+                if (child.getWidth() > maxWidth) {
+                    maxWidth = child.getWidth();
+                }
+            }
+
+            for (int i = 0; i < binding.container.getChildCount(); i++){
+                View child = binding.container.getChildAt(i);
+                child.getLayoutParams().width = maxWidth;
+                child.requestLayout();
+            }
+        });
 
         binding.importFile.setOnClickListener(view -> {
             dismissed = false;
