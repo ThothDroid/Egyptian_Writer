@@ -33,7 +33,7 @@ public class GroupEditor extends View {
     // Values
     private Group group;
     private int activeBox = 0;
-    private int activeSpace = 0;
+    private int activeSpace = -1;
     private int boxStrokeWidth = 1;
     private boolean showOtherBox = true;
 
@@ -234,18 +234,34 @@ public class GroupEditor extends View {
         }
 
         // Draw highSpace
-        drawSpace(canvas, box.getHighSpace());
+        drawSpace(canvas, box.getHighSpace(), SPACE_HIGH);
 
         // Draw squareSpace
-        drawSpace(canvas, box.getSquareSpace());
+        drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE);
 
         // Draw wideSpace
-        drawSpace(canvas, box.getWideSpace());
+        drawSpace(canvas, box.getWideSpace(), SPACE_WIDE);
     }
 
-    private void drawSpace(Canvas canvas, Space space){
-        canvas.drawRect(space.getViewRectF((float) getHeight()), fillPaint);
-        canvas.drawRect(space.getViewRectF((float) getHeight()), borderPaint);
+    private void drawSpace(Canvas canvas, Space space, int spaceName){
+        RectF rect = space.getViewRectF((float) getHeight());
+
+        canvas.drawRect(rect, fillPaint);
+        canvas.drawRect(rect, borderPaint);
+
+        if (activeSpace == spaceName) {
+            canvas.drawCircle(rect.left, rect.top, 50, fillPaint);
+            canvas.drawCircle(rect.left, rect.top, 50, borderPaint);
+
+            canvas.drawCircle(rect.right, rect.top, 50, fillPaint);
+            canvas.drawCircle(rect.right, rect.top, 50, borderPaint);
+
+            canvas.drawCircle(rect.left, rect.bottom, 50, fillPaint);
+            canvas.drawCircle(rect.left, rect.bottom, 50, borderPaint);
+
+            canvas.drawCircle(rect.right, rect.bottom, 50, fillPaint);
+            canvas.drawCircle(rect.right, rect.bottom, 50, borderPaint);
+        }
     }
 
     private void groupChanged(){
