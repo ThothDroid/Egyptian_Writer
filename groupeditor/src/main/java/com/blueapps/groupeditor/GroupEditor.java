@@ -241,6 +241,7 @@ public class GroupEditor extends View {
             fillPaintAlpha.setColor(getResources().getColor(R.color.l_group_view_box_fill, getContext().getTheme()));
         }
 
+        // move active space to the top
         if (activeSpace == SPACE_HIGH) {
             drawSpace(canvas, box.getHighSpace(), SPACE_HIGH, firstBox);
             drawSpace(canvas, box.getSquareSpace(), SPACE_SQUARE, firstBox);
