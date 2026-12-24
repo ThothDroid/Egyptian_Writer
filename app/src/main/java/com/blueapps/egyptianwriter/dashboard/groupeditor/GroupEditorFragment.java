@@ -155,9 +155,27 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
         wideSpaceY.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_WIDE, VALUE_TYPE_Y));
         wideSpaceSize.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_WIDE, VALUE_TYPE_SIZE));
 
-        vertSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_9_16_filled, R.drawable.crop_9_16, vertSpace, SPACE_HIGH));
-        squareSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_square_filled, R.drawable.crop_square, squareSpace, SPACE_SQUARE));
-        wideSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_16_9_filled, R.drawable.crop_16_9, wideSpace, SPACE_WIDE));
+        vertSpace.setOnClickListener(v -> {
+            if (groupEditor.getActiveSpace() == SPACE_HIGH) {
+                groupEditor.setActiveSpace(-1);
+            } else {
+                groupEditor.setActiveSpace(SPACE_HIGH);
+            }
+        });
+        squareSpace.setOnClickListener(v -> {
+            if (groupEditor.getActiveSpace() == SPACE_SQUARE) {
+                groupEditor.setActiveSpace(-1);
+            } else {
+                groupEditor.setActiveSpace(SPACE_SQUARE);
+            }
+        });
+        wideSpace.setOnClickListener(v -> {
+            if (groupEditor.getActiveSpace() == SPACE_WIDE) {
+                groupEditor.setActiveSpace(-1);
+            } else {
+                groupEditor.setActiveSpace(SPACE_WIDE);
+            }
+        });
 
         // better layout for keyboard
         com.blueapps.thothexampleapp.KeyboardUtils.addKeyboardToggleListener(getActivity(), isVisible -> {
@@ -196,16 +214,10 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
 
     }
 
-    public void setActiveSpace(int activeDrawableId, int drawableId, TextView textView, int spaceType){
-        if (groupEditor.getActiveSpace() == spaceType) {
-            Drawable drawable = ContextCompat.getDrawable(getContext(), drawableId);
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            textView.setCompoundDrawables(drawable, null, null, null);
-        } else {
-            Drawable drawable = ContextCompat.getDrawable(getContext(), activeDrawableId);
-            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-            textView.setCompoundDrawables(drawable, null, null, null);
-        }
+    public void setTextDrawable(int drawableId, TextView textView){
+        Drawable drawable = ContextCompat.getDrawable(getContext(), drawableId);
+        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+        textView.setCompoundDrawables(drawable, null, null, null);
     }
 
     public void updateSpaceTextBox(){
@@ -231,5 +243,26 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
     @Override
     public void onGroupChanged(Group group) {
         idText.setText(group.getSignId());
+    }
+
+    @Override
+    public void onActiveSpaceChanged(int activeSpace) {
+        if (activeSpace == GroupEditor.SPACE_WIDE) {
+            setTextDrawable(R.drawable.crop_16_9_filled, wideSpace);
+            setTextDrawable(R.drawable.crop_square, squareSpace);
+            setTextDrawable(R.drawable.crop_9_16, vertSpace);
+        } else if (activeSpace == GroupEditor.SPACE_SQUARE) {
+            setTextDrawable(R.drawable.crop_16_9, wideSpace);
+            setTextDrawable(R.drawable.crop_square_filled, squareSpace);
+            setTextDrawable(R.drawable.crop_9_16, vertSpace);
+        } else if (activeSpace == GroupEditor.SPACE_HIGH) {
+            setTextDrawable(R.drawable.crop_16_9, wideSpace);
+            setTextDrawable(R.drawable.crop_square, squareSpace);
+            setTextDrawable(R.drawable.crop_9_16_filled, vertSpace);
+        } else {
+            setTextDrawable(R.drawable.crop_16_9, wideSpace);
+            setTextDrawable(R.drawable.crop_square, squareSpace);
+            setTextDrawable(R.drawable.crop_9_16, vertSpace);
+        }
     }
 }
