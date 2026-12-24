@@ -159,13 +159,17 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             @Override
             public void onMdCChanged(String mdc) {
                 Handler handler = new Handler(getMainLooper());
-                handler.post(() -> warningContainer.setVisibility(View.INVISIBLE));
+                handler.post(() -> {
+                    if(warningContainer != null) warningContainer.setVisibility(View.INVISIBLE);
+                });
             }
 
             @Override
             public void onMdCError() {
                 Handler handler = new Handler(getMainLooper());
-                handler.post(() -> warningContainer.setVisibility(View.VISIBLE));
+                handler.post(() -> {
+                    if(warningContainer != null) warningContainer.setVisibility(View.VISIBLE);
+                });
             }
 
             @Override
