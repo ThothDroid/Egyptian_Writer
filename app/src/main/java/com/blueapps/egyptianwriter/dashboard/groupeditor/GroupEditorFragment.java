@@ -3,6 +3,9 @@ package com.blueapps.egyptianwriter.dashboard.groupeditor;
 import static com.blueapps.egyptianwriter.dashboard.groupeditor.SpaceTextWatcher.VALUE_TYPE_SIZE;
 import static com.blueapps.egyptianwriter.dashboard.groupeditor.SpaceTextWatcher.VALUE_TYPE_X;
 import static com.blueapps.egyptianwriter.dashboard.groupeditor.SpaceTextWatcher.VALUE_TYPE_Y;
+import static com.blueapps.groupeditor.GroupEditor.SPACE_HIGH;
+import static com.blueapps.groupeditor.GroupEditor.SPACE_SQUARE;
+import static com.blueapps.groupeditor.GroupEditor.SPACE_WIDE;
 import static com.blueapps.groupeditor.Space.TYPE_HIGH;
 import static com.blueapps.groupeditor.Space.TYPE_SQUARE;
 import static com.blueapps.groupeditor.Space.TYPE_WIDE;
@@ -152,9 +155,9 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
         wideSpaceY.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_WIDE, VALUE_TYPE_Y));
         wideSpaceSize.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_WIDE, VALUE_TYPE_SIZE));
 
-        vertSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_9_16_filled, vertSpace));
-        squareSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_square_filled, squareSpace));
-        wideSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_16_9_filled, wideSpace));
+        vertSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_9_16_filled, R.drawable.crop_9_16, vertSpace, SPACE_HIGH));
+        squareSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_square_filled, R.drawable.crop_square, squareSpace, SPACE_SQUARE));
+        wideSpace.setOnClickListener(v -> setActiveSpace(R.drawable.crop_16_9_filled, R.drawable.crop_16_9, wideSpace, SPACE_WIDE));
 
         // better layout for keyboard
         com.blueapps.thothexampleapp.KeyboardUtils.addKeyboardToggleListener(getActivity(), isVisible -> {
@@ -193,10 +196,16 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
 
     }
 
-    public void setActiveSpace(int drawableId, TextView textView){
-        Drawable drawable = ContextCompat.getDrawable(getContext(), drawableId);
-        drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
-        textView.setCompoundDrawables(drawable, null, null, null);
+    public void setActiveSpace(int activeDrawableId, int drawableId, TextView textView, int spaceType){
+        if (groupEditor.getActiveSpace() == spaceType) {
+            Drawable drawable = ContextCompat.getDrawable(getContext(), drawableId);
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+            textView.setCompoundDrawables(drawable, null, null, null);
+        } else {
+            Drawable drawable = ContextCompat.getDrawable(getContext(), activeDrawableId);
+            drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
+            textView.setCompoundDrawables(drawable, null, null, null);
+        }
     }
 
     public void updateSpaceTextBox(){

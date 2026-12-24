@@ -33,8 +33,14 @@ public class GroupEditor extends View {
     // Values
     private Group group;
     private int activeBox = 0;
+    private int activeSpace = 0;
     private int boxStrokeWidth = 1;
     private boolean showOtherBox = true;
+
+    // Constants
+    public static final int SPACE_WIDE = 0;
+    public static final int SPACE_SQUARE = 1;
+    public static final int SPACE_HIGH = 2;
 
     public GroupEditor(Context context) {
         super(context);
@@ -291,6 +297,15 @@ public class GroupEditor extends View {
 
     public void setActiveBox(int activeBox) {
         this.activeBox = activeBox;
+        invalidate();
+    }
+
+    public int getActiveSpace() {
+        return activeSpace;
+    }
+
+    public void setActiveSpace(int activeSpace) {
+        this.activeSpace = activeSpace;
         invalidate();
     }
 
