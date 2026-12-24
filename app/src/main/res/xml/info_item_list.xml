@@ -30,6 +30,7 @@
     <group title="About this App">
         <item title="Source Code" subtitle="https://github.com/ThothDroid/Egyptian_Writer"/>
         <item title="License" subtitle="GNU GENERAL PUBLIC LICENSE, Version 3"/>
+        <item title="Translate this app" subtitle="https://hosted.weblate.org/engage/egyptian-writer-translation/"/>
     </group>
     <group title="Custom Libraries">
         <item title="MAAT-Library" subtitle="GNU GENERAL PUBLIC LICENSE, Version 3"/>
