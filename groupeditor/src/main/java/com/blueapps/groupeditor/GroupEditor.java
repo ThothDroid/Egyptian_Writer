@@ -306,6 +306,9 @@ public class GroupEditor extends View {
 
     public void setActiveSpace(int activeSpace) {
         this.activeSpace = activeSpace;
+        for (GroupListener listener : listeners) {
+            listener.onActiveSpaceChanged(activeSpace);
+        }
         invalidate();
     }
 
