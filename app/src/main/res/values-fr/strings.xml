@@ -74,4 +74,11 @@
     <string name="content_description_writing_layout_columns">colonnes de mise en page d\'écriture</string>
     <string name="content_description_writing_direction_ltr">disposition de gauche à droite</string>
     <string name="content_description_writing_direction_rtl">disposition de droite à gauche</string>
+    <string name="menu_item_rename">Renommer</string>
+    <string name="rename_document">Renommer ce Document</string>
+    <string name="rename_message_document">Entrez un nouveau nom pour le document \"%s\" :</string>
+    <string name="menu_item_group_editor">Éditeur de groupes</string>
+    <string name="export_no_settings">Il n\'y a pas de paramètres d\'exportation pour ce type de fichier.\nOui, vous avez bien entendu ! Il vous suffit de cliquer sur le bouton « Exporter » !</string>
+    <string name="export_progress_title">Exportation...</string>
+    <string name="button_rename">Renommer</string>
 </resources>
