@@ -25,6 +25,9 @@ public class GroupEditor extends View {
     private static final String TAG = "GroupEditor";
 
     private SignProvider signProvider;
+
+    // Paints
+    private Paint fillPaintAlpha;
     private Paint fillPaint;
     private Paint borderPaint;
 
@@ -64,9 +67,9 @@ public class GroupEditor extends View {
 
     private void constructor(){
         signProvider = new SignProvider(getContext());
-        fillPaint = new Paint();
-        fillPaint.setStrokeCap(Paint.Cap.ROUND);
-        fillPaint.setStyle(Paint.Style.FILL);
+        fillPaintAlpha = new Paint();
+        fillPaintAlpha.setStrokeCap(Paint.Cap.ROUND);
+        fillPaintAlpha.setStyle(Paint.Style.FILL);
         borderPaint = new Paint();
         borderPaint.setStrokeCap(Paint.Cap.ROUND);
         borderPaint.setStyle(Paint.Style.STROKE);
@@ -154,12 +157,12 @@ public class GroupEditor extends View {
             sign.setBounds((int) bound.left, (int) bound.top, (int) bound.right, (int) bound.bottom);
 
             // Draw background
-            fillPaint.setColor(getResources().getColor(R.color.l_group_view_background, getContext().getTheme()));
-            canvas.drawRect(0, 0, getWidth(), getHeight(), fillPaint);
+            fillPaintAlpha.setColor(getResources().getColor(R.color.l_group_view_background, getContext().getTheme()));
+            canvas.drawRect(0, 0, getWidth(), getHeight(), fillPaintAlpha);
 
-            fillPaint.setColor(getResources().getColor(R.color.l_group_view_background_more, getContext().getTheme()));
-            canvas.drawRect(0, 0, bound.left, getHeight(), fillPaint);
-            canvas.drawRect(bound.right, 0, getWidth(), getHeight(), fillPaint);
+            fillPaintAlpha.setColor(getResources().getColor(R.color.l_group_view_background_more, getContext().getTheme()));
+            canvas.drawRect(0, 0, bound.left, getHeight(), fillPaintAlpha);
+            canvas.drawRect(bound.right, 0, getWidth(), getHeight(), fillPaintAlpha);
 
             sign.draw(canvas);
 
@@ -224,13 +227,15 @@ public class GroupEditor extends View {
 
         if (firstBox && activeBox == 0){
             borderPaint.setColor(getResources().getColor(R.color.l_group_view_first_box_border, getContext().getTheme()));
+            fillPaintAlpha.setColor(getResources().getColor(R.color.l_group_view_first_box_fill_alpha, getContext().getTheme()));
             fillPaint.setColor(getResources().getColor(R.color.l_group_view_first_box_fill, getContext().getTheme()));
         } else if (!firstBox && activeBox == 1){
             borderPaint.setColor(getResources().getColor(R.color.l_group_view_second_box_border, getContext().getTheme()));
+            fillPaintAlpha.setColor(getResources().getColor(R.color.l_group_view_second_box_fill_alpha, getContext().getTheme()));
             fillPaint.setColor(getResources().getColor(R.color.l_group_view_second_box_fill, getContext().getTheme()));
         } else {
             borderPaint.setColor(getResources().getColor(R.color.l_group_view_box_border, getContext().getTheme()));
-            fillPaint.setColor(getResources().getColor(R.color.l_group_view_box_fill, getContext().getTheme()));
+            fillPaintAlpha.setColor(getResources().getColor(R.color.l_group_view_box_fill, getContext().getTheme()));
         }
 
         // Draw highSpace
@@ -246,7 +251,7 @@ public class GroupEditor extends View {
     private void drawSpace(Canvas canvas, Space space, int spaceName, boolean firstBox){
         RectF rect = space.getViewRectF((float) getHeight());
 
-        canvas.drawRect(rect, fillPaint);
+        canvas.drawRect(rect, fillPaintAlpha);
         canvas.drawRect(rect, borderPaint);
 
         boolean active = (firstBox && (activeBox == 0)) || (!firstBox && activeBox == 1);
