@@ -234,20 +234,18 @@ public class GroupEditor extends View {
         }
 
         // Draw highSpace
-        Space highSpace = box.getHighSpace();
-        canvas.drawRect(highSpace.getViewRectF((float) getHeight()), fillPaint);
-        canvas.drawRect(highSpace.getViewRectF((float) getHeight()), borderPaint);
+        drawSpace(canvas, box.getHighSpace());
 
         // Draw squareSpace
-        Space squareSpace = box.getSquareSpace();
-        canvas.drawRect(squareSpace.getViewRectF((float) getHeight()), fillPaint);
-        canvas.drawRect(squareSpace.getViewRectF((float) getHeight()), borderPaint);
+        drawSpace(canvas, box.getSquareSpace());
 
         // Draw wideSpace
-        Space wideSpace = box.getWideSpace();
-        canvas.drawRect(wideSpace.getViewRectF((float) getHeight()), fillPaint);
-        canvas.drawRect(wideSpace.getViewRectF((float) getHeight()), borderPaint);
+        drawSpace(canvas, box.getWideSpace());
+    }
 
+    private void drawSpace(Canvas canvas, Space space){
+        canvas.drawRect(space.getViewRectF((float) getHeight()), fillPaint);
+        canvas.drawRect(space.getViewRectF((float) getHeight()), borderPaint);
     }
 
     private void groupChanged(){
