@@ -1,5 +1,7 @@
 package com.blueapps.egyptianwriter.dashboard.signlist;
 
+import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGrid;
+
 import android.content.Context;
 import android.os.Bundle;
 
@@ -48,7 +50,7 @@ public class SignListFragment extends Fragment {
 
         // added data from arraylist to adapter class.
         layoutManager = new GridLayoutManager(getContext(), 4);
-        new GridAdapter(getContext(), recyclerView, 100, layoutManager);
+        adaptGrid(getContext(), recyclerView, 100, layoutManager);
         adapter = new RecyclerViewAdapter(recyclerDataArrayList, getActivity(), signProvider, layoutManager, 50);
 
         return rootView;

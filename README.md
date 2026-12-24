@@ -4,7 +4,7 @@
 [![Telegram channel](https://img.shields.io/badge/telegram-t.me%2Fegyptian_writer-419fd9?style=for-the-badge)](https://t.me/egyptian_writer)
 [![GitHub forks](https://img.shields.io/github/forks/ThothDroid/Egyptian_Writer?style=for-the-badge&logo=git&logoColor=white&color=%23F05032)](https://github.com/ThothDroid/Egyptian_Writer/forks) 
 \
-[![Crowdin](https://badges.crowdin.net/egyptian-writer/localized.svg)](https://crowdin.com/project/egyptian-writer)
+[![Übersetzungsstatus](https://hosted.weblate.org/widget/egyptian-writer-translation/app-translation/svg-badge.svg)](https://hosted.weblate.org/engage/egyptian-writer-translation/)
 [![Static wiki Badge](https://img.shields.io/badge/Egyptian%20Writer-WIKI-yellow?style=flat&logo=gitbook&logoColor=white)](https://github.com/ThothDroid/Egyptian_Writer/wiki) 
 [![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/ThothDroid/Egyptian_Writer?color=blue)](https://github.com/ThothDroid/Egyptian_Writer) 
 [![GitHub Release](https://img.shields.io/github/v/release/ThothDroid/Egyptian_Writer?color=%23F05032)](https://github.com/ThothDroid/Egyptian_Writer/releases/latest)\
@@ -12,6 +12,7 @@
 [<img height="50" src="/GetItOnGooglePlay_Badge_Web_color_English.svg"/>](https://play.google.com/store/apps/details?id=com.blueapps.egyptianwriter)
 [<img height="50" src="/GetItOnFDroid_Badge.svg"/>](https://f-droid.org/de/packages/com.blueapps.egyptianwriter)
 [<img height="50" src="/Custom_GetItOnAPKPure_Badge_color_English.svg"/>](https://apkpure.com/egyptian-writer/com.blueapps.egyptianwriter/)
+[<img height="50" src="/GetItOnOpenApk.png"/>](https://www.openapk.net/egyptian-writer/com.blueapps.egyptianwriter/)
 [<img height="50" src="/Download Android APK Badge.svg"/>](https://github.com/ThothDroid/Egyptian_Writer/releases/latest/download/Egyptian_Writer.apk)
 
 # Egyptian Writer
@@ -35,7 +36,7 @@ There are five ways to install the Egyptian Writer app:
 ## Contribution
 There are several ways to contribute to this App.
 - ⭐️ If you like this app, consider **leaving a review on Google Play** or **give this repository a star**
-- 🇩🇪 If you also speak a different language than English, **go to [Crowdin](https://crowdin.com/project/egyptian-writer) and translate this App**
+- 🇩🇪 If you also speak a different language than English, **go to [Weblate](https://hosted.weblate.org/engage/egyptian-writer-translation/) and translate this App**
 - 📖 You can also **make tutorials** for example on YouTube or you can **enhance the documentation and the [wiki](https://github.com/ThothDroid/Egyptian_Writer/wiki)**
 - 📧 **give Feedback**, for example via email: [website.tutorials@gmx.de](mailto:website.tutorials@gmx.de) _Maybe I don't answer directly, but I still appreciate your feedback._
 - ✏️ **fork this repository**, I am open to changes
@@ -100,5 +101,14 @@ Some changes in build files for FDroid
     - Added `getSignPathData()` method to get the path data of a sign by its Gardiner code or phonetics.
     - Changed the `getSignPathData()` method to return a `SvgData` object instead of a `String`. The `SvgData` object contains the path data, width, and height of the sign.
     - Renamed `getSignPathData()` to `getSvgData()`
+### 22.12.2026@0.1.2
+- gradle and dependency update
+- make `ZoomLayout` ready for `RTL` layout
+- 5 new languages added!
+  - Arabic
+  - French
+  - Polish
+  - Russian
+  - Spanish
 ### latest Version
-`24.08.2026@0.1.1`
+`22.12.2026@0.1.2`

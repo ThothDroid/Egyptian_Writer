@@ -1,0 +1,6 @@
+- 5 new languages added!
+ - Arabic
+ - French
+ - Polish
+ - Russian
+ - Spanish

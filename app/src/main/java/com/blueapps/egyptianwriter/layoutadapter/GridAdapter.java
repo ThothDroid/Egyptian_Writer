@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class GridAdapter {
 
-    public GridAdapter(Context context, RecyclerView grid, int maxLength, GridLayoutManager gridManager){
+    public static void adaptGrid(Context context, RecyclerView grid, int maxLength, GridLayoutManager gridManager){
 
         float maxLengthDp = dpToPx(maxLength, context.getResources().getDisplayMetrics());
 
