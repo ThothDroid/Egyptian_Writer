@@ -120,6 +120,7 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
                 groupEditor.setActiveBox(tab.getPosition());
+                updateSpaceTextBox();
             }
 
             @Override
@@ -137,25 +138,7 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
             groupEditor.setShowOtherBox(isChecked);
         });
 
-        groupEditor.post(() -> {
-            Box box;
-            if (tabLayout.getSelectedTabPosition() == 0) {
-                box = groupEditor.getGroup().getFirstBox();
-            } else {
-                box = groupEditor.getGroup().getSecondBox();
-            }
-            vertSpaceX.setText(String.valueOf(box.getHighSpace().getRect().left));
-            vertSpaceY.setText(String.valueOf(box.getHighSpace().getRect().top));
-            vertSpaceSize.setText(String.valueOf(box.getHighSpace().getRect().width()));
-
-            squareSpaceX.setText(String.valueOf(box.getSquareSpace().getRect().left));
-            squareSpaceY.setText(String.valueOf(box.getSquareSpace().getRect().top));
-            squareSpaceSize.setText(String.valueOf(box.getSquareSpace().getRect().width()));
-
-            wideSpaceX.setText(String.valueOf(box.getWideSpace().getRect().left));
-            wideSpaceY.setText(String.valueOf(box.getWideSpace().getRect().top));
-            wideSpaceSize.setText(String.valueOf(box.getWideSpace().getRect().height()));
-        });
+        groupEditor.post(this::updateSpaceTextBox);
 
         vertSpaceX.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_HIGH, VALUE_TYPE_X));
         vertSpaceY.addTextChangedListener(new SpaceTextWatcher(groupEditor, tabLayout, TYPE_HIGH, VALUE_TYPE_Y));
@@ -220,6 +203,26 @@ public class GroupEditorFragment extends Fragment implements GroupListener {
 
         return rootView;
 
+    }
+
+    public void updateSpaceTextBox(){
+        Box box;
+        if (tabLayout.getSelectedTabPosition() == 0) {
+            box = groupEditor.getGroup().getFirstBox();
+        } else {
+            box = groupEditor.getGroup().getSecondBox();
+        }
+        vertSpaceX.setText(String.valueOf(box.getHighSpace().getRect().left));
+        vertSpaceY.setText(String.valueOf(box.getHighSpace().getRect().top));
+        vertSpaceSize.setText(String.valueOf(box.getHighSpace().getRect().width()));
+
+        squareSpaceX.setText(String.valueOf(box.getSquareSpace().getRect().left));
+        squareSpaceY.setText(String.valueOf(box.getSquareSpace().getRect().top));
+        squareSpaceSize.setText(String.valueOf(box.getSquareSpace().getRect().width()));
+
+        wideSpaceX.setText(String.valueOf(box.getWideSpace().getRect().left));
+        wideSpaceY.setText(String.valueOf(box.getWideSpace().getRect().top));
+        wideSpaceSize.setText(String.valueOf(box.getWideSpace().getRect().height()));
     }
 
     @Override
