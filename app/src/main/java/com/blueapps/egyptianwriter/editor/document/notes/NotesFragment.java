@@ -49,7 +49,7 @@ public class NotesFragment extends Fragment {
         recyclerView = binding.images;
         editNotes = binding.editNotes;
 
-
+        editNotes.setText(viewModel.getFileMaster().getNotesString());
         editNotes.addTextChangedListener(new TextWatcher() {
             @Override
             public void afterTextChanged(Editable editable) {

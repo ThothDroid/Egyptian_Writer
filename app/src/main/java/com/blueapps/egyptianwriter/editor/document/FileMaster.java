@@ -258,6 +258,10 @@ public class FileMaster {
         return notes;
     }
 
+    public String getNotesString(){
+        return DocumentToString(notes);
+    }
+
     public void setNotes(Document notes) {
         this.notes = notes;
 
