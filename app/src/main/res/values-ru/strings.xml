@@ -84,4 +84,7 @@
     <string name="rename_document">Переименовать этот документ</string>
     <string name="rename_message_document">Введите новое имя для документа «%s»:</string>
     <string name="button_rename">Переименовать</string>
+    <string name="notes_text_hint"><![CDATA[Здесь есть место для заметок к этому документу. Например, переводы, ссылки на дополнительную информацию, сведения об авторских правах, имена переводчиков и информация об артефакте, на котором написаны эти иероглифы. Поддерживается базовое HTML-форматирование; транскрипции записывайте так: <t>mdw.w nTr</t>.]]></string>
+    <string name="notes_text_title">Прикрепить заметки к документу:</string>
+    <string name="notes_images_title">Прикрепить изображения к документу:</string>
 </resources>
