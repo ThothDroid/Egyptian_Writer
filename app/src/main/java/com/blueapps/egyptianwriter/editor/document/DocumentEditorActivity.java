@@ -183,7 +183,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
             @Override
             public void onNotesChanged(Document notes) {
-
+                notesText.setText(viewModel.getFileMaster().getFormattingNotesText());
             }
         });
         // Check MdC validity
