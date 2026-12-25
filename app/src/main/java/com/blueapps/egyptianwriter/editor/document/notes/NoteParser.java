@@ -64,6 +64,8 @@ public class NoteParser {
         // Build XML structure
         for(String item: items){
 
+            matcher = pattern.matcher(item);
+
             if (matcher.matches()) {
                 // tag string
                 String tagName = matcher.group(1);
