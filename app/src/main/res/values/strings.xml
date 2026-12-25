@@ -93,4 +93,5 @@
     <string name="button_rename">Rename</string>
     <string name="notes_text_hint"><![CDATA[Here is some space for notes relating to this document. For example translations, links to more information, copyrights, names of translators and information about the artifact where these hieroglyphs are written on. Basic HTML formatting supported, encode transcriptions like that: <t>mdw.w nTr</t>.]]></string>
     <string name="notes_text_title">Attach notes to document:</string>
+    <string name="notes_images_title">Attach images to document:</string>
 </resources>
