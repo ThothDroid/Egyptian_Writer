@@ -53,7 +53,7 @@ public class FileMaster {
     private String mdc = "";
 
     // Constants
-    public static final float DOCUMENT_VERSION_CODE = 1.0f;
+    public static final String DOCUMENT_VERSION_CODE = "1.0";
     // XML
     public static final String ROOT_TAG_GLYPHX = "ancientText";
     public static final String ATTR_VERSION = "version";
@@ -320,7 +320,7 @@ public class FileMaster {
             Element rootElement = rootDocument.createElement(ROOT_TAG_DOCUMENT);
 
             // Version
-            rootElement.setAttribute(ATTR_VERSION, String.valueOf(DOCUMENT_VERSION_CODE));
+            rootElement.setAttribute(ATTR_VERSION, DOCUMENT_VERSION_CODE);
 
             // children
             // Settings
