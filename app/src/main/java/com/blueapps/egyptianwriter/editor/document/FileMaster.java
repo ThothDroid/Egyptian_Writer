@@ -324,14 +324,16 @@ public class FileMaster {
 
             // children
             // Settings
-            Node settingsNode;
-            if (this.settings.hasChildNodes()){
-                Element oldSettings = getSettings().getDocumentElement();
-                settingsNode = rootDocument.adoptNode(oldSettings.cloneNode(true));
-            } else {
-                settingsNode = rootDocument.createElement(TAG_NAME_SETTINGS);
+            if (settings != null) {
+                Node settingsNode;
+                if (this.settings.hasChildNodes()) {
+                    Element oldSettings = getSettings().getDocumentElement();
+                    settingsNode = rootDocument.adoptNode(oldSettings.cloneNode(true));
+                } else {
+                    settingsNode = rootDocument.createElement(TAG_NAME_SETTINGS);
+                }
+                rootElement.appendChild(settingsNode);
             }
-            rootElement.appendChild(settingsNode);
 
             // MdC
             Element mdc = rootDocument.createElement(TAG_NAME_MDC);
