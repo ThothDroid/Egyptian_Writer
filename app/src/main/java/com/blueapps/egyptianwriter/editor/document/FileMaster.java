@@ -271,6 +271,15 @@ public class FileMaster {
         new Thread(new FileChanger(file, rootDocument)).start();
     }
 
+    public void setNotes(String notes){
+        try {
+            setNotes(loadXMLFromString("<notes>" + notes + "</notes>"));
+        } catch (ParserConfigurationException | IOException | SAXException e) {
+            e.printStackTrace();
+            // TODO: Error handling
+        }
+    }
+
     public Document getRootDocument() {
         return rootDocument;
     }
