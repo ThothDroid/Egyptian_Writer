@@ -1,27 +1,22 @@
 package com.blueapps.egyptianwriter.editor.document.notes;
 
-import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGrid;
+import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGridMax;
+import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGridMin;
 
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.blueapps.egyptianwriter.databinding.FragmentEditBinding;
 import com.blueapps.egyptianwriter.databinding.FragmentNotesBinding;
-import com.blueapps.egyptianwriter.editor.document.EditorViewModel;
 
 import java.util.ArrayList;
 
@@ -48,7 +43,7 @@ public class NotesFragment extends Fragment {
         imageList.add(new ImageData());
 
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 4));
-        adaptGrid(getContext(), recyclerView, 125, (GridLayoutManager) recyclerView.getLayoutManager());
+        adaptGridMin(getContext(), recyclerView, 120, (GridLayoutManager) recyclerView.getLayoutManager());
         recyclerView.setAdapter(new ImageGridAdapter(imageList));
 
         // Make RecyclerView compatible with NestedScrollView

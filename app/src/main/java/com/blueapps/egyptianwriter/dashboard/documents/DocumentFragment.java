@@ -2,7 +2,7 @@ package com.blueapps.egyptianwriter.dashboard.documents;
 
 import static com.blueapps.egyptianwriter.dashboard.DashboardActivity.KEY_INTENT;
 import static com.blueapps.egyptianwriter.layoutadapter.ButtonAdapter.adaptButton;
-import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGrid;
+import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGridMax;
 
 import android.content.Intent;
 import android.os.Build;
@@ -35,7 +35,6 @@ import com.blueapps.egyptianwriter.fileimport.ImportListener;
 import com.blueapps.egyptianwriter.fileimport.ImportManager;
 import com.blueapps.egyptianwriter.issuecenter.PopupListener;
 import com.blueapps.egyptianwriter.issuecenter.StandardPopup;
-import com.blueapps.egyptianwriter.layoutadapter.GridAdapter;
 
 import java.util.ArrayList;
 
@@ -89,7 +88,7 @@ public class DocumentFragment extends Fragment implements AddMenuListener, FileL
         GridLayoutManager gridManager = new GridLayoutManager(getContext(), 2);
 
         // adapt layout
-        adaptGrid(getContext(), documentGrid, 200, gridManager);
+        adaptGridMax(getContext(), documentGrid, 200, gridManager);
         adaptButton(getContext(), addDocument, addDocumentSmall, documentTitle, main, 34);    // Padding left+right+middle = 16dp + 16dp + 2dp
 
         documentGrid.setLayoutManager(gridManager);
