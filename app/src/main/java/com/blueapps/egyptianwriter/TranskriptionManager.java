@@ -1,10 +1,13 @@
 package com.blueapps.egyptianwriter;
 
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+
 public class TranskriptionManager {
 
-    public static String convertTranskription(String input){
+    public static SpannableString convertTranskription(SpannableString input){
 
-        StringBuilder stringBuilder = new StringBuilder();
+        SpannableStringBuilder stringBuilder = new SpannableStringBuilder();
         for (int i = 0; i < input.length(); i++) {
             char c = input.charAt(i);
             char newChar = c;
@@ -52,7 +55,15 @@ public class TranskriptionManager {
             stringBuilder.append(newChar);
         }
 
-        return stringBuilder.toString();
+        // All replacements are one UTF-16 code unit, so the span ranges remain unchanged.
+        for (Object span : input.getSpans(0, input.length(), Object.class)) {
+            int start = input.getSpanStart(span);
+            int end = input.getSpanEnd(span);
+            int flags = input.getSpanFlags(span);
+            stringBuilder.setSpan(span, start, end, flags);
+        }
+
+        return SpannableString.valueOf(stringBuilder);
     }
 
 }
