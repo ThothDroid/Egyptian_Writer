@@ -19,6 +19,8 @@ import com.blueapps.egyptianwriter.databinding.FragmentEditBinding;
 import com.blueapps.egyptianwriter.databinding.FragmentNotesBinding;
 import com.blueapps.egyptianwriter.editor.document.EditorViewModel;
 
+import java.util.ArrayList;
+
 public class NotesFragment extends Fragment {
 
     private FragmentNotesBinding binding;
@@ -35,9 +37,14 @@ public class NotesFragment extends Fragment {
         // Set names for Views
         recyclerView = binding.images;
 
+        ArrayList<ImageData> imageList = new ArrayList<>();
+        imageList.add(new ImageData());
+        imageList.add(new ImageData());
+        imageList.add(new ImageData());
+        imageList.add(new ImageData());
 
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
-        recyclerView.setAdapter(new ImageGridAdapter());
+        recyclerView.setAdapter(new ImageGridAdapter(imageList));
 
         // Make RecyclerView compatible with NestedScrollView
         recyclerView.post(() -> {
