@@ -1,5 +1,7 @@
 package com.blueapps.egyptianwriter.editor.document.notes;
 
+import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGrid;
+
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -45,7 +47,8 @@ public class NotesFragment extends Fragment {
         imageList.add(new ImageData());
         imageList.add(new ImageData());
 
-        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 4));
+        adaptGrid(getContext(), recyclerView, 120, (GridLayoutManager) recyclerView.getLayoutManager());
         recyclerView.setAdapter(new ImageGridAdapter(imageList));
 
         // Make RecyclerView compatible with NestedScrollView
