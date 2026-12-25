@@ -33,6 +33,7 @@ import com.blueapps.egyptianwriter.R;
 import com.blueapps.egyptianwriter.dashboard.documents.DocumentFragment;
 import com.blueapps.egyptianwriter.databinding.ActivityDocumentEditorBinding;
 import com.blueapps.egyptianwriter.editor.document.edit.EditFragment;
+import com.blueapps.egyptianwriter.editor.document.notes.NotesFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesManager;
 import com.blueapps.glpyhconverter.GlyphConverter;
@@ -71,6 +72,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private FragmentContainerView containerView;
     private CheckableImageButton buttonWrite;
     private CheckableImageButton buttonSettings;
+    private CheckableImageButton buttonNotes;
     private ZoomLayout zoomLayout;
 
     @Override
@@ -116,6 +118,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         containerView = binding.editFragmentContainer;
         buttonWrite = binding.buttonWrite;
         buttonSettings = binding.buttonSettings;
+        buttonNotes = binding.buttonNotes;
         zoomLayout = binding.zoom;
 
         displayMetrics = getResources().getDisplayMetrics();
@@ -230,6 +233,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();
         imageButtonGroup.addImageButton(buttonWrite);
         imageButtonGroup.addImageButton(buttonSettings);
+        imageButtonGroup.addImageButton(buttonNotes);
         imageButtonGroup.addImageButtonListener(this);
 
         // TODO update THOTH Library and remove line:
@@ -280,6 +284,9 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 break;
             case 1:
                 transaction.replace(containerView.getId(), new PropertiesFragment());
+                break;
+            case 2:
+                transaction.replace(containerView.getId(), new NotesFragment());
         }
 
         transaction.commit();
