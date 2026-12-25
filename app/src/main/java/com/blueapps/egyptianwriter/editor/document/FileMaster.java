@@ -3,6 +3,8 @@ package com.blueapps.egyptianwriter.editor.document;
 import static com.blueapps.egyptianwriter.editor.document.notes.NoteParser.getElementFromString;
 
 import android.app.Activity;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.view.View;
 
 import com.blueapps.egyptianwriter.R;
@@ -278,6 +280,24 @@ public class FileMaster {
         }
 
         return "";
+    }
+
+    public SpannableStringBuilder getFormattingNotesText() {
+        if (notes == null) {
+            return new SpannableStringBuilder("");
+        }
+        Element notesElement = notes.getDocumentElement();
+
+        NodeList noteNodes = notesElement.getElementsByTagName(TAG_NAME_NOTES_TEXT);
+        if (noteNodes.getLength() > 0){
+            Node noteNode = noteNodes.item(0);
+
+            if (noteNode instanceof Element) {
+                return NoteParser.getFormattedString((Element) noteNode);
+            }
+        }
+
+        return new SpannableStringBuilder("");
     }
 
     public void setNotes(Document notes) {

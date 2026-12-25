@@ -1,5 +1,13 @@
 package com.blueapps.egyptianwriter.editor.document.notes;
 
+import android.graphics.Typeface;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+
+import com.blueapps.egyptianwriter.TranskriptionManager;
+
 import org.apache.commons.lang3.StringUtils;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -38,6 +46,41 @@ public class NoteParser {
 
         return stringBuilder.toString();
 
+    }
+
+    public static SpannableStringBuilder getFormattedString(Element textElement){
+        SpannableStringBuilder stringBuilder = new SpannableStringBuilder();
+
+        NodeList nodeList = textElement.getChildNodes();
+        for (int i = 0; i < nodeList.getLength(); i++) {
+            Node node = nodeList.item(i);
+
+            if (node instanceof Text) {
+                Text text = (Text) node;
+                stringBuilder.append(text.getNodeValue());
+            } else if (node instanceof Element) {
+                Element element = (Element) node;
+                if (element.getTagName().equals("b")) {
+                    SpannableString text = new SpannableString(getFormattedString(element));
+                    text.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), SpannableString.SPAN_INCLUSIVE_INCLUSIVE);
+                    stringBuilder.append(text);
+                } else if(element.getTagName().equals("i")) {
+                    SpannableString text = new SpannableString(getFormattedString(element));
+                    text.setSpan(new StyleSpan(Typeface.ITALIC), 0, text.length(), SpannableString.SPAN_INCLUSIVE_INCLUSIVE);
+                    stringBuilder.append(text);
+                } else if(element.getTagName().equals("u")) {
+                    SpannableString text = new SpannableString(getFormattedString(element));
+                    text.setSpan(new UnderlineSpan(), 0, text.length(), SpannableString.SPAN_INCLUSIVE_INCLUSIVE);
+                    stringBuilder.append(text);
+                } else if(element.getTagName().equals("t")) {
+                    SpannableString text = new SpannableString(getFormattedString(element));
+                    text = TranskriptionManager.convertTranskription(text);
+                    stringBuilder.append(text);
+                }
+            }
+        }
+
+        return stringBuilder;
     }
 
     public static Element getElementFromString(Element element, String text){
