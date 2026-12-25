@@ -152,9 +152,9 @@ public class FileMaster {
                             }
                         }
 
-                        NodeList settingsNotes = rootDocument.getElementsByTagName(TAG_NAME_SETTINGS);
-                        if (settingsNotes.getLength() > 0){
-                            Node settingsNode = settingsNotes.item(0);
+                        NodeList settingsNodes = rootDocument.getElementsByTagName(TAG_NAME_SETTINGS);
+                        if (settingsNodes.getLength() > 0){
+                            Node settingsNode = settingsNodes.item(0);
 
                             DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
                             DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
