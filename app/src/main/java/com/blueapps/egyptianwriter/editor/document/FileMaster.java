@@ -49,6 +49,7 @@ public class FileMaster {
     private String content;
     private Document rootDocument;
     private Document settings;
+    private Document notes;
 
     private String mdc = "";
 
@@ -61,6 +62,7 @@ public class FileMaster {
     public static final String TAG_NAME_GLYPHX = "ancientText";
     public static final String TAG_NAME_MDC = "mdc";
     public static final String TAG_NAME_SETTINGS = "settings";
+    public static final String TAG_NAME_NOTES = "notes";
     public static final String TAG_NAME_ITEM = "item";
     public static final String ATTR_TYPE = "type";
 
@@ -161,6 +163,16 @@ public class FileMaster {
                             settings = docBuilder.newDocument();
                             settings.appendChild(settings.adoptNode(settingsNode));
                         }
+
+                        NodeList noteNodes = rootDocument.getElementsByTagName(TAG_NAME_NOTES);
+                        if (noteNodes.getLength() > 0){
+                            Node noteNode = noteNodes.item(0);
+
+                            DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
+                            DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
+                            notes = docBuilder.newDocument();
+                            notes.appendChild(notes.adoptNode(noteNode));
+                        }
                     }
                 }
             }
@@ -235,6 +247,23 @@ public class FileMaster {
         // Inform listeners
         for (FileListener listener: listeners){
             listener.onSettingsChanged(this.settings);
+        }
+
+        // Apply changes to file
+        applyContentToDocument();
+        new Thread(new FileChanger(file, rootDocument)).start();
+    }
+
+    public Document getNotes() {
+        return notes;
+    }
+
+    public void setNotes(Document notes) {
+        this.notes = notes;
+
+        // Inform listeners
+        for (FileListener listener: listeners){
+            listener.onNotesChanged(this.notes);
         }
 
         // Apply changes to file
@@ -333,6 +362,18 @@ public class FileMaster {
                     settingsNode = rootDocument.createElement(TAG_NAME_SETTINGS);
                 }
                 rootElement.appendChild(settingsNode);
+            }
+
+            // Notes
+            if (notes != null) {
+                Node noteNode;
+                if (this.notes.hasChildNodes()) {
+                    Element oldNotes = getNotes().getDocumentElement();
+                    noteNode = rootDocument.adoptNode(oldNotes.cloneNode(true));
+                } else {
+                    noteNode = rootDocument.createElement(TAG_NAME_NOTES);
+                }
+                rootElement.appendChild(noteNode);
             }
 
             // MdC

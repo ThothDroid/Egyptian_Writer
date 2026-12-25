@@ -179,6 +179,11 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             public void onSettingsChanged(Document settings){
 
             }
+
+            @Override
+            public void onNotesChanged(Document notes) {
+
+            }
         });
         // Check MdC validity
         String MdC = viewModel.getFileMaster().getMdc();

@@ -12,4 +12,6 @@ public interface FileListener {
 
     void onSettingsChanged(Document settings);
 
+    void onNotesChanged(Document notes);
+
 }
