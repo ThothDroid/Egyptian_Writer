@@ -48,7 +48,7 @@ public class NotesFragment extends Fragment {
         imageList.add(new ImageData());
 
         recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 4));
-        adaptGrid(getContext(), recyclerView, 120, (GridLayoutManager) recyclerView.getLayoutManager());
+        adaptGrid(getContext(), recyclerView, 125, (GridLayoutManager) recyclerView.getLayoutManager());
         recyclerView.setAdapter(new ImageGridAdapter(imageList));
 
         // Make RecyclerView compatible with NestedScrollView
