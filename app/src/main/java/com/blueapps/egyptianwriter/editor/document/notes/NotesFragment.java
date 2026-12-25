@@ -24,6 +24,8 @@ import com.blueapps.egyptianwriter.editor.document.EditorViewModel;
 
 import java.util.ArrayList;
 
+import javax.xml.parsers.ParserConfigurationException;
+
 public class NotesFragment extends Fragment {
 
     private FragmentNotesBinding binding;
@@ -48,11 +50,16 @@ public class NotesFragment extends Fragment {
         editNotes = binding.editNotes;
 
         editNotes.setText(viewModel.getFileMaster().getNotesText());
-        /*editNotes.addTextChangedListener(new TextWatcher() {
+        editNotes.addTextChangedListener(new TextWatcher() {
             @Override
             public void afterTextChanged(Editable editable) {
-                if (viewModel.isNoIssue())
-                    viewModel.getFileMaster().setNotes(editNotes.getText().toString());
+                if (viewModel.isNoIssue()) {
+                    try {
+                        viewModel.getFileMaster().setNotesText(String.valueOf(editNotes.getText()));
+                    } catch (ParserConfigurationException e) {
+                        e.printStackTrace();
+                    }
+                }
             }
 
             @Override
@@ -64,7 +71,7 @@ public class NotesFragment extends Fragment {
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
 
             }
-        });*/
+        });
 
 
         ArrayList<ImageData> imageList = new ArrayList<>();

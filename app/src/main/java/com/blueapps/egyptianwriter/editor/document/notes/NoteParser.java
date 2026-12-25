@@ -6,6 +6,10 @@ import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.w3c.dom.Text;
 
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public class NoteParser {
 
     public static String getUnformattedString(Element textElement){
@@ -20,7 +24,7 @@ public class NoteParser {
                 stringBuilder.append(text.getNodeValue());
             } else if (node instanceof Element) {
                 Element element = (Element) node;
-                if (StringUtils.containsAny(element.getTagName(), "b", "i", "u", "t")) {
+                if (StringUtils.equalsAny(element.getTagName(), "b", "i", "u", "t")) {
                     stringBuilder.append('<');
                     stringBuilder.append(element.getTagName());
                     stringBuilder.append('>');
@@ -34,6 +38,49 @@ public class NoteParser {
 
         return stringBuilder.toString();
 
+    }
+
+    public static Element getElementFromString(Element element, String text){
+
+        // split tags and normal text
+        ArrayList<String> items = new ArrayList<>();
+        Pattern pattern = Pattern.compile("<([biut])>(.*?)</\\1>", Pattern.DOTALL);
+        Matcher matcher = pattern.matcher(text);
+
+        int start = 0;
+        while (matcher.find()) {
+            if (matcher.start() > start) {
+                items.add(text.substring(start, matcher.start()));
+            }
+
+            items.add(matcher.group());
+            start = matcher.end();
+        }
+
+        if (start < text.length()) {
+            items.add(text.substring(start));
+        }
+
+        // Build XML structure
+        for(String item: items){
+
+            if (matcher.matches()) {
+                // tag string
+                String tagName = matcher.group(1);
+                String content = matcher.group(2);
+
+                Element childElement = element.getOwnerDocument().createElement(tagName);
+                getElementFromString(childElement, content);
+                element.appendChild(childElement);
+            } else {
+                // normal string
+                Text textNode = element.getOwnerDocument().createTextNode(item);
+                element.appendChild(textNode);
+            }
+
+        }
+
+        return element;
     }
 
 }

@@ -1,5 +1,7 @@
 package com.blueapps.egyptianwriter.editor.document;
 
+import static com.blueapps.egyptianwriter.editor.document.notes.NoteParser.getElementFromString;
+
 import android.app.Activity;
 import android.view.View;
 
@@ -276,7 +278,7 @@ public class FileMaster {
     }
 
     public void setNotes(Document notes) {
-        /*this.notes = notes;
+        this.notes = notes;
 
         // Inform listeners
         for (FileListener listener: listeners){
@@ -288,13 +290,15 @@ public class FileMaster {
         new Thread(new FileChanger(file, rootDocument)).start();
     }
 
-    public void setNotes(String notes){
-        try {
-            setNotes(loadXMLFromString("<notes>" + notes + "</notes>"));
-        } catch (ParserConfigurationException | IOException | SAXException e) {
-            e.printStackTrace();
-            // TODO: Error handling
-        }*/
+    public void setNotesText(String notes) throws ParserConfigurationException {
+        DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
+        DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
+
+        Document document = docBuilder.newDocument();
+        Element rootElement = document.createElement(TAG_NAME_NOTES_TEXT);
+
+        document.appendChild(getElementFromString(rootElement, notes));
+        setNotes(document);
     }
 
     public Document getRootDocument() {
