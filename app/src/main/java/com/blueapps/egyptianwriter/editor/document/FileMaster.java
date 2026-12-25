@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.view.View;
 
 import com.blueapps.egyptianwriter.R;
+import com.blueapps.egyptianwriter.editor.document.notes.NoteParser;
 import com.blueapps.egyptianwriter.issuecenter.Issue;
 import com.blueapps.glpyhconverter.GlyphConverter;
 import com.blueapps.glpyhconverter.toglyphx.exceptions.MdCParseException;
@@ -63,6 +64,7 @@ public class FileMaster {
     public static final String TAG_NAME_MDC = "mdc";
     public static final String TAG_NAME_SETTINGS = "settings";
     public static final String TAG_NAME_NOTES = "notes";
+    public static final String TAG_NAME_NOTES_TEXT = "text";
     public static final String TAG_NAME_ITEM = "item";
     public static final String ATTR_TYPE = "type";
 
@@ -258,12 +260,23 @@ public class FileMaster {
         return notes;
     }
 
-    public String getNotesString(){
-        return DocumentToString(notes);
+    public String getNotesText() {
+        Element notesElement = notes.getDocumentElement();
+
+        NodeList noteNodes = notesElement.getElementsByTagName(TAG_NAME_NOTES_TEXT);
+        if (noteNodes.getLength() > 0){
+            Node noteNode = noteNodes.item(0);
+
+            if (noteNode instanceof Element) {
+                return NoteParser.getUnformattedString((Element) noteNode);
+            }
+        }
+
+        return "";
     }
 
     public void setNotes(Document notes) {
-        this.notes = notes;
+        /*this.notes = notes;
 
         // Inform listeners
         for (FileListener listener: listeners){
@@ -281,7 +294,7 @@ public class FileMaster {
         } catch (ParserConfigurationException | IOException | SAXException e) {
             e.printStackTrace();
             // TODO: Error handling
-        }
+        }*/
     }
 
     public Document getRootDocument() {

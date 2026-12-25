@@ -1,6 +1,5 @@
 package com.blueapps.egyptianwriter.editor.document.notes;
 
-import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGridMax;
 import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGridMin;
 
 import android.os.Bundle;
@@ -15,7 +14,6 @@ import android.widget.EditText;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.core.widget.TextViewKt;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -49,8 +47,8 @@ public class NotesFragment extends Fragment {
         recyclerView = binding.images;
         editNotes = binding.editNotes;
 
-        editNotes.setText(viewModel.getFileMaster().getNotesString());
-        editNotes.addTextChangedListener(new TextWatcher() {
+        editNotes.setText(viewModel.getFileMaster().getNotesText());
+        /*editNotes.addTextChangedListener(new TextWatcher() {
             @Override
             public void afterTextChanged(Editable editable) {
                 if (viewModel.isNoIssue())
@@ -66,7 +64,7 @@ public class NotesFragment extends Fragment {
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
 
             }
-        });
+        });*/
 
 
         ArrayList<ImageData> imageList = new ArrayList<>();
