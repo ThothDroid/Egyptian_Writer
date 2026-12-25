@@ -10,6 +10,7 @@ import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -55,7 +56,7 @@ public class NotesFragment extends Fragment {
             int itemHeight = 500;
 
             int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
-            RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) recyclerView.getLayoutParams();
+            ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) recyclerView.getLayoutParams();
             params.height = totalHeight;
             recyclerView.setLayoutParams(params);
         });
