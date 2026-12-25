@@ -57,7 +57,7 @@ public class FileMaster {
     private String mdc = "";
 
     // Constants
-    public static final String DOCUMENT_VERSION_CODE = "1.0";
+    public static final String DOCUMENT_VERSION_CODE = "1.1";
     // XML
     public static final String ROOT_TAG_GLYPHX = "ancientText";
     public static final String ATTR_VERSION = "version";
@@ -263,6 +263,9 @@ public class FileMaster {
     }
 
     public String getNotesText() {
+        if (notes == null) {
+            return "";
+        }
         Element notesElement = notes.getDocumentElement();
 
         NodeList noteNodes = notesElement.getElementsByTagName(TAG_NAME_NOTES_TEXT);
