@@ -15,6 +15,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -25,7 +26,6 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.blueapps.egyptianwriter.CheckableImageButton;
@@ -40,6 +40,7 @@ import com.blueapps.glpyhconverter.GlyphConverter;
 import com.blueapps.glpyhconverter.toglyphx.exceptions.MdCParseException;
 import com.blueapps.thoth.ThothListener;
 import com.blueapps.thoth.ThothView;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.otaliastudios.zoom.ZoomLayout;
 
 import net.cachapa.expandablelayout.ExpandableLayout;
@@ -74,6 +75,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private CheckableImageButton buttonSettings;
     private CheckableImageButton buttonNotes;
     private ZoomLayout zoomLayout;
+    private ConstraintLayout notesLayout;
     private TextView notesText;
 
     @Override
@@ -122,6 +124,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         buttonNotes = binding.buttonNotes;
         zoomLayout = binding.zoom;
         notesText = binding.notesText;
+        notesLayout = binding.notesContainer;
         displayMetrics = getResources().getDisplayMetrics();
 
         documentTitle.setText(name);
@@ -235,6 +238,23 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 expandableLayout.setLayoutParams(lp);
             }
         });
+
+        // Bottom sheet
+        BottomSheetBehavior<ConstraintLayout> bottomSheetBehavior = BottomSheetBehavior.from(notesLayout);
+
+        bottomSheetBehavior.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
+            @Override
+            public void onStateChanged(@NonNull View view, int i) {
+                // do something when state changes
+            }
+
+            @Override
+            public void onSlide(@NonNull View view, float v) {
+                // do something when slide happens
+            }
+        });
+
+        bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
 
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();
         imageButtonGroup.addImageButton(buttonWrite);
