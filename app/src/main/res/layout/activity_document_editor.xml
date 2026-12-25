@@ -137,8 +137,8 @@
             android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
             android:layout_marginBottom="8dp"
-            android:scrollbars="vertical|horizontal"
             android:layoutDirection="ltr"
+            android:scrollbars="vertical|horizontal"
             app:alignment="left|top"
             app:animationDuration="500"
             app:flingEnabled="true"
@@ -169,8 +169,8 @@
                 android:id="@+id/glyphXView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="40sp"
                 android:layoutDirection="ltr"
+                android:textSize="40sp"
                 app:altText="Km.t m in.t hapi"
                 app:altTextColor="@color/d_textColor"
                 app:altTextSize="20sp"
@@ -280,6 +280,20 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
         </net.cachapa.expandablelayout.ExpandableLayout>
+
+        <TextView
+            android:id="@+id/notes_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/editor_expand_layout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="1.0" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

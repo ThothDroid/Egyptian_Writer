@@ -74,6 +74,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private CheckableImageButton buttonSettings;
     private CheckableImageButton buttonNotes;
     private ZoomLayout zoomLayout;
+    private TextView notesText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -120,7 +121,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         buttonSettings = binding.buttonSettings;
         buttonNotes = binding.buttonNotes;
         zoomLayout = binding.zoom;
-
+        notesText = binding.notesText;
         displayMetrics = getResources().getDisplayMetrics();
 
         documentTitle.setText(name);
@@ -269,6 +270,8 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         thothView.setLayoutSignPadding(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 3, displayMetrics));
         thothView.setInterLinePadding(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 15, displayMetrics));
         thothView.setThothListener(this);
+
+        notesText.setText(viewModel.getFileMaster().getFormattingNotesText());
 
     }
 
