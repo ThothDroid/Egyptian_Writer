@@ -258,6 +258,24 @@
                         app:layout_constraintTop_toTopOf="parent"
                         app:srcCompat="@drawable/page_info" />
 
+                    <com.blueapps.egyptianwriter.CheckableImageButton
+                        android:id="@+id/button_notes"
+                        style="@style/imageBarItem"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_marginBottom="4dp"
+                        android:layout_weight="1"
+                        android:checked="false"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.0"
+                        app:layout_constraintStart_toEndOf="@+id/button_settings"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:srcCompat="@drawable/docs_bordered" />
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
