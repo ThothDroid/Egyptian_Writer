@@ -274,7 +274,7 @@
                         app:layout_constraintHorizontal_bias="0.0"
                         app:layout_constraintStart_toEndOf="@+id/button_settings"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:srcCompat="@drawable/docs_bordered" />
+                        app:srcCompat="@drawable/docs" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
