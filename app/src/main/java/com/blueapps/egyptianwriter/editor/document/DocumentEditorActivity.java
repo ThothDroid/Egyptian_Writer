@@ -7,10 +7,13 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.util.TypedValue;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -60,6 +63,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private FragmentManager fragmentManager;
 
     private String filename = "";
+    private boolean showNotes = false;
 
     // Views
     private View root;
@@ -75,7 +79,9 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private CheckableImageButton buttonSettings;
     private CheckableImageButton buttonNotes;
     private ZoomLayout zoomLayout;
-    private ConstraintLayout notesLayout;
+    private FrameLayout notesLayout;
+    private ConstraintLayout notesBackground;
+    private TextView noteTitle;
     private TextView notesText;
 
     @Override
@@ -124,7 +130,9 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         buttonNotes = binding.buttonNotes;
         zoomLayout = binding.zoom;
         notesText = binding.notesText;
+        noteTitle = binding.viewNotesTitle;
         notesLayout = binding.notesContainer;
+        notesBackground = binding.backgroundContainer;
         displayMetrics = getResources().getDisplayMetrics();
 
         documentTitle.setText(name);
@@ -135,10 +143,12 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             if (viewModel.isNoIssue()) {
                 if (viewModel.getMode()) {
                     viewModel.setMode(MODE_WRITE);
+                    notesLayout.setVisibility(View.GONE);
                     buttonMode.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.edit_note));
                     expandableLayout.expand(true);
                 } else {
                     viewModel.setMode(MODE_READ);
+                    if (showNotes) notesLayout.setVisibility(View.VISIBLE);
                     buttonMode.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.opened_book));
                     expandableLayout.collapse(true);
                 }
@@ -240,24 +250,42 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         });
 
         // Bottom sheet
-        BottomSheetBehavior<ConstraintLayout> bottomSheetBehavior = BottomSheetBehavior.from(notesLayout);
-
+        BottomSheetBehavior<FrameLayout> bottomSheetBehavior = BottomSheetBehavior.from(notesLayout);
         bottomSheetBehavior.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View view, int i) {
-                // do something when state changes
+                if (i == BottomSheetBehavior.STATE_COLLAPSED) {
+                    noteTitle.setText(getString(R.string.notes_title_show_notes));
+                } else {
+                    noteTitle.setText(getString(R.string.notes_title));
+                }
             }
 
             @Override
-            public void onSlide(@NonNull View view, float v) {
-                // do something when slide happens
-            }
+            public void onSlide(@NonNull View view, float v) {}
         });
 
         bottomSheetBehavior.setGestureInsetBottomIgnored(true);
         bottomSheetBehavior.setFitToContents(false);
         bottomSheetBehavior.setHalfExpandedRatio(0.5f);
-        bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
+        bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+
+        // clicking behavior
+        notesBackground.setOnClickListener(view -> {
+            if (bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_COLLAPSED) {
+                bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
+            }
+        });
+
+        // Hide bottom sheet when no notes
+        SpannableStringBuilder notes = viewModel.getFileMaster().getFormattingNotesText();
+        if (notes.length() > 0 && viewModel.getMode() == MODE_READ) {
+            notesText.setText(notes);
+            showNotes = true;
+        } else {
+            notesLayout.setVisibility(View.GONE);
+            showNotes = false;
+        }
 
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();
         imageButtonGroup.addImageButton(buttonWrite);
@@ -293,8 +321,6 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         thothView.setLayoutSignPadding(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 3, displayMetrics));
         thothView.setInterLinePadding(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 15, displayMetrics));
         thothView.setThothListener(this);
-
-        notesText.setText(viewModel.getFileMaster().getFormattingNotesText());
 
     }
 
