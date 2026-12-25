@@ -19,7 +19,7 @@ import java.util.ArrayList;
 
 public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.RecyclerViewHolder> {
 
-    private ArrayList<ImageData> imageList;
+    private final ArrayList<ImageData> imageList;
 
     public ImageGridAdapter(ArrayList<ImageData> imageList){
         this.imageList = imageList;

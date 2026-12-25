@@ -3,6 +3,7 @@ package com.blueapps.egyptianwriter.editor.document.notes;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,7 +54,7 @@ public class NotesFragment extends Fragment {
             int spanCount = layoutManager.getSpanCount();
             int itemCount = recyclerView.getAdapter().getItemCount();
 
-            int itemHeight = 500;
+            int itemHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 120, getResources().getDisplayMetrics());
 
             int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
             ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) recyclerView.getLayoutParams();
