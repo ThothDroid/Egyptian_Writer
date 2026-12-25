@@ -254,6 +254,9 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             }
         });
 
+        bottomSheetBehavior.setGestureInsetBottomIgnored(true);
+        bottomSheetBehavior.setFitToContents(false);
+        bottomSheetBehavior.setHalfExpandedRatio(0.5f);
         bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
 
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();
