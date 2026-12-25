@@ -9,13 +9,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class GridAdapter {
 
-    public static void adaptGrid(Context context, RecyclerView grid, int maxLength, GridLayoutManager gridManager){
+    public static void adaptGrid(Context context, RecyclerView grid, int maxLengthDp, GridLayoutManager gridManager){
 
-        float maxLengthDp = dpToPx(maxLength, context.getResources().getDisplayMetrics());
+        float maxLengthPx = dpToPx(maxLengthDp, context.getResources().getDisplayMetrics());
 
         grid.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             int width = grid.getWidth();
-            int columnCount = (int) ((width / maxLengthDp) + 1);
+            int columnCount = (int) ((width / maxLengthPx) + 1);
             gridManager.setSpanCount(columnCount);
         });
     }
