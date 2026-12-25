@@ -62,15 +62,15 @@ public class NoteParser {
                 Element element = (Element) node;
                 if (element.getTagName().equals("b")) {
                     SpannableString text = new SpannableString(getFormattedString(element));
-                    text.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), SpannableString.SPAN_INCLUSIVE_INCLUSIVE);
+                    text.setSpan(new StyleSpan(Typeface.BOLD), 0, text.length(), SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
                     stringBuilder.append(text);
                 } else if(element.getTagName().equals("i")) {
                     SpannableString text = new SpannableString(getFormattedString(element));
-                    text.setSpan(new StyleSpan(Typeface.ITALIC), 0, text.length(), SpannableString.SPAN_INCLUSIVE_INCLUSIVE);
+                    text.setSpan(new StyleSpan(Typeface.ITALIC), 0, text.length(), SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
                     stringBuilder.append(text);
                 } else if(element.getTagName().equals("u")) {
                     SpannableString text = new SpannableString(getFormattedString(element));
-                    text.setSpan(new UnderlineSpan(), 0, text.length(), SpannableString.SPAN_INCLUSIVE_INCLUSIVE);
+                    text.setSpan(new UnderlineSpan(), 0, text.length(), SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
                     stringBuilder.append(text);
                 } else if(element.getTagName().equals("t")) {
                     SpannableString text = new SpannableString(getFormattedString(element));
