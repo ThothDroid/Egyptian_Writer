@@ -196,11 +196,15 @@ Here are the licenses of other content used such as images, texts, videos or aud
 ### Google Fonts `Noto Sans Egyptian Hieroglyphs`
 I extracted the whole hieroglyphic character set from this font. \
 This font is licensed under the `SIL Open Font License, Version 1.1` (see [fonts.google.com](https://fonts.google.com/noto/specimen/Noto+Sans+Egyptian+Hieroglyphs/license?lang=egy_Egyp)).\
-My changed version of the font (all SVGs) are also licensed under the ` SIL Open Font License, Version 1.1`.
+My changed version of the font (all SVGs) are also licensed under the `SIL Open Font License, Version 1.1`.
 
 ### Google Fonts `Anonymous Pro`
-This font is used to display mdc codes. It is licensed under the ` SIL Open Font License, Version 1.1` \
+This font is used to display mdc codes. It is licensed under the `SIL Open Font License, Version 1.1` \
 (see [fonts.google.com](https://fonts.google.com/specimen/Anonymous+Pro/license))
+
+### Google Fonts `Solway`
+This font is used to display the text notes attached to the document. It is licensed under the `SIL Open Font License, Version 1.1` \
+(see [fonts.google.com](https://fonts.google.com/specimen/Solway/license))
 
 ### Google Fonts icons
 The icons are licensed under `Apache Software License, Version 2.0` \

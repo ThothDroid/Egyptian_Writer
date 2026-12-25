@@ -59,6 +59,7 @@
     <group title="Fonts">
         <item title="Noto Sans Egyptian Hieroglyphs" subtitle="from Google Fonts for the hieroglyphs\nSIL Open Font License, Version 1.1"/>
         <item title="Anonymous Pro" subtitle="from Google Fonts for MdC-Code\nSIL Open Font License, Version 1.1"/>
+        <item title="Solway" subtitle="from Google Fonts for notes of documents\nSIL Open Font License, Version 1.1"/>
     </group>
     <item title="Icons from Google Fonts" subtitle="Apache Software License, Version 2.0"/>
 </item-list>
