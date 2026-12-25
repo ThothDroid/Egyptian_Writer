@@ -12,6 +12,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.blueapps.egyptianwriter.databinding.FragmentEditBinding;
 import com.blueapps.egyptianwriter.databinding.FragmentNotesBinding;
@@ -23,6 +25,7 @@ public class NotesFragment extends Fragment {
 
 
     // Views
+    RecyclerView recyclerView;
 
     @Nullable
     @Override
@@ -30,6 +33,26 @@ public class NotesFragment extends Fragment {
         binding = FragmentNotesBinding.inflate(inflater, container, false);
 
         // Set names for Views
+        recyclerView = binding.images;
+
+
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(), 3));
+        recyclerView.setAdapter(new ImageGridAdapter());
+
+        // Make RecyclerView compatible with NestedScrollView
+        recyclerView.post(() -> {
+            GridLayoutManager layoutManager = (GridLayoutManager) recyclerView.getLayoutManager();
+            int spanCount = layoutManager.getSpanCount();
+            int itemCount = recyclerView.getAdapter().getItemCount();
+
+            int itemHeight = 500;
+
+            int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
+            RecyclerView.LayoutParams params = (RecyclerView.LayoutParams) recyclerView.getLayoutParams();
+            params.height = totalHeight;
+            recyclerView.setLayoutParams(params);
+        });
+
 
         return binding.getRoot();
     }
