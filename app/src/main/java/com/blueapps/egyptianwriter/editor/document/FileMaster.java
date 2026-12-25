@@ -298,9 +298,13 @@ public class FileMaster {
         DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
 
         Document document = docBuilder.newDocument();
-        Element rootElement = document.createElement(TAG_NAME_NOTES_TEXT);
+        Element rootElement = document.createElement(TAG_NAME_NOTES);
 
-        document.appendChild(getElementFromString(rootElement, notes));
+        // Text
+        Element textElement = document.createElement(TAG_NAME_NOTES_TEXT);
+        rootElement.appendChild(getElementFromString(textElement, notes));
+
+        document.appendChild(rootElement);
         setNotes(document);
     }
 
