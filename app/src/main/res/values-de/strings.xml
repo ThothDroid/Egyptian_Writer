@@ -85,4 +85,5 @@
     <string name="export_svg_title">Titel zur SVG Datei hinzufügen:</string>
     <string name="button_rename">Umbenennen</string>
     <string name="notes_text_hint"><![CDATA[Hier ist Platz für Notizen über dieses Dokument. Zum Beispiel Übersetzungen, weiterführende Links, Copyrights, Namen von Übersetzern und Informationen über das Artefakt auf dem die Hieroglyphen geschrieben sind. Einfache HTML Formatierung unterstützt, Transkriptionen werden so kodiert: <t>mdw.w nTr</t>.]]></string>
+    <string name="notes_text_title">Notizen diesem Dokument anhängen:</string>
 </resources>
