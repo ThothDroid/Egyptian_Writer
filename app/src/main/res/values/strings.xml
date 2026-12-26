@@ -70,6 +70,7 @@
     <string name="error_broken_document_text">This document is broken. If you imported it from outside the app, please try importing it again. If the problem continues or if you did not import the document, please restart the app and check for updates.</string>
     <string name="content_description_button_increase_text_size">Increase the text size.</string>
     <string name="content_description_button_decrease_text_size">Decrease the text size.</string>
+    <string name="incorrect_mdc_code">MdC code is incorrect - rendering paused</string>
     <string name="export_file_format">File format:</string>
     <string name="button_export">EXPORT</string>
     <string name="export_learn_more">Learn more about this filetype…</string>
@@ -89,10 +90,11 @@
     <string name="export_progress" formatted="true" translatable="false">%d / %d    %d%%</string>
     <string name="error_file_ran_out">File expired. Please export again!</string>
     <string name="export_svg_title">Add title to SVG file:</string>
-    <string name="incorrect_mdc_code">MdC code is incorrect - rendering paused</string>
     <string name="button_rename">Rename</string>
     <string name="notes_text_hint"><![CDATA[Here is some space for notes relating to this document. For example translations, links to more information, copyrights, names of translators and information about the artifact where these hieroglyphs are written on. Basic HTML formatting supported, encode transcriptions like that: <t>mdw.w nTr</t>.]]></string>
     <string name="notes_text_title">Attach notes to document:</string>
-    <string name="notes_images_title">Attach images to document:</string>    <string name="notes_title_show_notes">Show Notes</string>
+    <string name="notes_images_title">Attach images to document:</string>
+    <string name="notes_title_show_notes">Show Notes</string>
     <string name="notes_title">Notes from this document:</string>
+    <string name="title_view_notes_images">Attached images:</string>
 </resources>
