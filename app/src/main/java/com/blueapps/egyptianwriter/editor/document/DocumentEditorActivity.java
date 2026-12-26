@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Handler;
-import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -144,12 +143,12 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             if (viewModel.isNoIssue()) {
                 if (viewModel.getMode()) {
                     viewModel.setMode(MODE_WRITE);
-                    if (!(getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE)) notesLayout.setVisibility(View.GONE);
+                    hideBottomSheet(true);
                     buttonMode.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.edit_note));
                     expandableLayout.expand(true);
                 } else {
                     viewModel.setMode(MODE_READ);
-                    if (showNotes) notesLayout.setVisibility(View.VISIBLE);
+                    enableBottomSheet();
                     buttonMode.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.opened_book));
                     expandableLayout.collapse(true);
                 }
@@ -159,6 +158,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         if (viewModel.getMode()) {
             expandableLayout.collapse(false);
         } else {
+            hideBottomSheet(true);
             expandableLayout.expand(false);
         }
 
@@ -197,7 +197,15 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
             @Override
             public void onNotesChanged(Document notes) {
-                notesText.setText(viewModel.getFileMaster().getFormattingNotesText());
+                // Hide bottom sheet when no notes
+                SpannableStringBuilder noteString = viewModel.getFileMaster().getFormattingNotesText();
+                if (noteString.length() > 0 && viewModel.getMode() == MODE_READ) {
+                    notesText.setText(noteString);
+                    showNotes = true;
+                } else {
+                    hideBottomSheet(false);
+                    showNotes = false;
+                }
             }
         });
         // Check MdC validity
@@ -313,7 +321,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             notesText.setText(notes);
             showNotes = true;
         } else {
-            notesLayout.setVisibility(View.GONE);
+            hideBottomSheet(false);
             showNotes = false;
         }
 
@@ -352,6 +360,23 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         thothView.setInterLinePadding(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 15, displayMetrics));
         thothView.setThothListener(this);
 
+    }
+
+    private void hideBottomSheet(boolean editLayoutOpen){
+        // Only hide in landscape mode
+        if (editLayoutOpen){
+            if (!(getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE)){
+                notesLayout.setVisibility(View.GONE);
+            }
+        } else {
+            notesLayout.setVisibility(View.GONE);
+        }
+    }
+
+    private void enableBottomSheet(){
+        if (showNotes){
+            notesLayout.setVisibility(View.VISIBLE);
+        }
     }
 
     @Override
