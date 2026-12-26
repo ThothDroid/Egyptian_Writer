@@ -144,7 +144,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             if (viewModel.isNoIssue()) {
                 if (viewModel.getMode()) {
                     viewModel.setMode(MODE_WRITE);
-                    notesLayout.setVisibility(View.GONE);
+                    if (!(getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE)) notesLayout.setVisibility(View.GONE);
                     buttonMode.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.edit_note));
                     expandableLayout.expand(true);
                 } else {
@@ -260,15 +260,21 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 } else {
                     noteTitle.setText(getString(R.string.notes_title));
                 }
-                // Remove padding when in landscape mode and expanded
+
                 if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE){
-                    if (i == BottomSheetBehavior.STATE_HALF_EXPANDED || i == BottomSheetBehavior.STATE_EXPANDED) {
-                        notesLayout.setPadding(notesLayout.getPaddingLeft(), 0, notesLayout.getPaddingRight(), notesLayout.getPaddingBottom());
-                    } else {
+                    CoordinatorLayout.LayoutParams lp = (CoordinatorLayout.LayoutParams) zoomLayout.getLayoutParams();
+                    if (i == BottomSheetBehavior.STATE_COLLAPSED) {
                         notesLayout.setPadding(notesLayout.getPaddingLeft(),
                                 (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 50, getResources().getDisplayMetrics()),
                                 notesLayout.getPaddingRight(), notesLayout.getPaddingBottom());
+                        lp.setMarginEnd(0);
+                    } else {
+                        // Remove padding when in landscape mode and expanded
+                        notesLayout.setPadding(notesLayout.getPaddingLeft(), 0, notesLayout.getPaddingRight(), notesLayout.getPaddingBottom());
+                        // make space for Bottom Sheet
+                        lp.setMarginEnd(background.getWidth() / 2);
                     }
+                    zoomLayout.setLayoutParams(lp);
                 }
             }
 
