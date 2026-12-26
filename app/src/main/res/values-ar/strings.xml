@@ -32,7 +32,7 @@
     <string name="button_import">استيراد</string>
     <string name="menu_item_dashboard">لوحة التحكم</string>
     <string name="menu_item_documents">المستندات</string>
-    <string name="menu_item_sign_list">قائمة التوقيعات</string>
+    <string name="menu_item_sign_list">قائمة العلامات الهيروغليفية</string>
     <string name="menu_item_group_editor">محرر المجموعات</string>
     <string name="menu_item_vocabulary">قائمة المفردات</string>
     <string name="menu_item_dictionary">القاموس</string>
