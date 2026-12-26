@@ -9,6 +9,7 @@ import android.view.View;
 
 import com.blueapps.egyptianwriter.R;
 import com.blueapps.egyptianwriter.editor.document.notes.NoteParser;
+import com.blueapps.egyptianwriter.editor.document.notes.NotesManager;
 import com.blueapps.egyptianwriter.issuecenter.Issue;
 import com.blueapps.glpyhconverter.GlyphConverter;
 import com.blueapps.glpyhconverter.toglyphx.exceptions.MdCParseException;
@@ -48,13 +49,15 @@ public class FileMaster {
     private Activity context;
     private View anchor;
 
+
+    private NotesManager notesManager;
+
     private final ArrayList<FileListener> listeners = new ArrayList<>();
     // Content
     private Document glyphX;
     private String content;
     private Document rootDocument;
     private Document settings;
-    private Document notes;
 
     private String mdc = "";
 
@@ -69,6 +72,7 @@ public class FileMaster {
     public static final String TAG_NAME_SETTINGS = "settings";
     public static final String TAG_NAME_NOTES = "notes";
     public static final String TAG_NAME_NOTES_TEXT = "text";
+    public static final String TAG_NAME_NOTES_IMAGE_LINK = "image-link";
     public static final String TAG_NAME_ITEM = "item";
     public static final String ATTR_TYPE = "type";
 
@@ -88,6 +92,35 @@ public class FileMaster {
     private void constructor(Activity context, View anchor){
         this.context = context;
         this.anchor = anchor;
+
+        listeners.add(new FileListener() {
+            @Override
+            public void onGlyphXChanged(Document GlyphX) {
+
+            }
+
+            @Override
+            public void onMdCChanged(String mdc) {
+
+            }
+
+            @Override
+            public void onMdCError() {
+
+            }
+
+            @Override
+            public void onSettingsChanged(Document settings) {
+
+            }
+
+            @Override
+            public void onNotesChanged(Document notes) {
+                // Apply changes to file
+                applyContentToDocument();
+                new Thread(new FileChanger(file, rootDocument)).start();
+            }
+        });
     }
 
     // The printStackTraceCalls are only in addition to the error handling
@@ -176,8 +209,12 @@ public class FileMaster {
 
                             DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
                             DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
-                            notes = docBuilder.newDocument();
+                            Document notes = docBuilder.newDocument();
                             notes.appendChild(notes.adoptNode(noteNode));
+
+                            notesManager = new NotesManager(notes);
+                            notesManager.setFileListeners(listeners);
+                            notesManager.extractData();
                         }
                     }
                 }
@@ -260,74 +297,6 @@ public class FileMaster {
         new Thread(new FileChanger(file, rootDocument)).start();
     }
 
-    public Document getNotes() {
-        return notes;
-    }
-
-    public String getNotesText() {
-        if (notes == null) {
-            return "";
-        }
-        Element notesElement = notes.getDocumentElement();
-
-        NodeList noteNodes = notesElement.getElementsByTagName(TAG_NAME_NOTES_TEXT);
-        if (noteNodes.getLength() > 0){
-            Node noteNode = noteNodes.item(0);
-
-            if (noteNode instanceof Element) {
-                return NoteParser.getUnformattedString((Element) noteNode);
-            }
-        }
-
-        return "";
-    }
-
-    public SpannableStringBuilder getFormattingNotesText() {
-        if (notes == null) {
-            return new SpannableStringBuilder("");
-        }
-        Element notesElement = notes.getDocumentElement();
-
-        NodeList noteNodes = notesElement.getElementsByTagName(TAG_NAME_NOTES_TEXT);
-        if (noteNodes.getLength() > 0){
-            Node noteNode = noteNodes.item(0);
-
-            if (noteNode instanceof Element) {
-                return NoteParser.getFormattedString((Element) noteNode);
-            }
-        }
-
-        return new SpannableStringBuilder("");
-    }
-
-    public void setNotes(Document notes) {
-        this.notes = notes;
-
-        // Inform listeners
-        for (FileListener listener: listeners){
-            listener.onNotesChanged(this.notes);
-        }
-
-        // Apply changes to file
-        applyContentToDocument();
-        new Thread(new FileChanger(file, rootDocument)).start();
-    }
-
-    public void setNotesText(String notes) throws ParserConfigurationException {
-        DocumentBuilderFactory docFactory = DocumentBuilderFactory.newInstance();
-        DocumentBuilder docBuilder = docFactory.newDocumentBuilder();
-
-        Document document = docBuilder.newDocument();
-        Element rootElement = document.createElement(TAG_NAME_NOTES);
-
-        // Text
-        Element textElement = document.createElement(TAG_NAME_NOTES_TEXT);
-        rootElement.appendChild(getElementFromString(textElement, notes));
-
-        document.appendChild(rootElement);
-        setNotes(document);
-    }
-
     public Document getRootDocument() {
         return rootDocument;
     }
@@ -351,6 +320,10 @@ public class FileMaster {
         new Thread(new FileChanger(file, rootDocument)).start();
     }
 
+
+    public NotesManager getNotesManager(){
+        return notesManager;
+    }
 
     public void addFileListener(FileListener listener){
         this.listeners.add(listener);
@@ -422,10 +395,11 @@ public class FileMaster {
             }
 
             // Notes
+            Document notes = notesManager.getNotes();
             if (notes != null) {
                 Node noteNode;
-                if (this.notes.hasChildNodes()) {
-                    Element oldNotes = getNotes().getDocumentElement();
+                if (notes.hasChildNodes()) {
+                    Element oldNotes = notes.getDocumentElement();
                     noteNode = rootDocument.adoptNode(oldNotes.cloneNode(true));
                 } else {
                     noteNode = rootDocument.createElement(TAG_NAME_NOTES);
