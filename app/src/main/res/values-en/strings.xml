@@ -89,4 +89,5 @@
     <string name="notes_images_title">Attach images to document:</string>
     <string name="notes_title_show_notes">Show Notes</string>
     <string name="notes_title">Notes from this document:</string>
+    <string name="title_view_notes_images">Attached images:</string>
 </resources>

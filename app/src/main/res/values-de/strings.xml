@@ -89,4 +89,5 @@
     <string name="notes_images_title">Bilder diesem Dokument anhängen:</string>
     <string name="notes_title_show_notes">Notizen anzeigen</string>
     <string name="notes_title">Notizen zu diesem Dokument:</string>
+    <string name="title_view_notes_images">Angehängte Bilder:</string>
 </resources>
