@@ -2,6 +2,7 @@ package com.blueapps.egyptianwriter.editor.document;
 
 import static com.blueapps.egyptianwriter.editor.document.EditorViewModel.MODE_READ;
 import static com.blueapps.egyptianwriter.editor.document.EditorViewModel.MODE_WRITE;
+import static com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED;
 
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -64,6 +65,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
     private String filename = "";
     private boolean showNotes = false;
+    private BottomSheetBehavior<FrameLayout> bottomSheetBehavior;
 
     // Views
     private View root;
@@ -144,11 +146,13 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 if (viewModel.getMode()) {
                     viewModel.setMode(MODE_WRITE);
                     hideBottomSheet(true);
+                    moveZoomLayout(false);
                     buttonMode.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.edit_note));
                     expandableLayout.expand(true);
                 } else {
                     viewModel.setMode(MODE_READ);
                     enableBottomSheet();
+                    moveZoomLayout(true);
                     buttonMode.setImageDrawable(AppCompatResources.getDrawable(this, R.drawable.opened_book));
                     expandableLayout.collapse(true);
                 }
@@ -159,6 +163,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             expandableLayout.collapse(false);
         } else {
             hideBottomSheet(true);
+            moveZoomLayout(false);
             expandableLayout.expand(false);
         }
 
@@ -199,9 +204,10 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             public void onNotesChanged(Document notes) {
                 // Hide bottom sheet when no notes
                 SpannableStringBuilder noteString = viewModel.getFileMaster().getFormattingNotesText();
-                if (noteString.length() > 0 && viewModel.getMode() == MODE_READ) {
+                if (noteString.length() > 0) {
                     notesText.setText(noteString);
                     showNotes = true;
+                    enableBottomSheet();
                 } else {
                     hideBottomSheet(false);
                     showNotes = false;
@@ -259,30 +265,28 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         });
 
         // Bottom sheet
-        BottomSheetBehavior<FrameLayout> bottomSheetBehavior = BottomSheetBehavior.from(notesLayout);
+        bottomSheetBehavior = BottomSheetBehavior.from(notesLayout);
         bottomSheetBehavior.addBottomSheetCallback(new BottomSheetBehavior.BottomSheetCallback() {
             @Override
             public void onStateChanged(@NonNull View view, int i) {
-                if (i == BottomSheetBehavior.STATE_COLLAPSED) {
+                if (i == STATE_COLLAPSED) {
                     noteTitle.setText(getString(R.string.notes_title_show_notes));
                 } else {
                     noteTitle.setText(getString(R.string.notes_title));
                 }
 
                 if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE){
-                    CoordinatorLayout.LayoutParams lp = (CoordinatorLayout.LayoutParams) zoomLayout.getLayoutParams();
-                    if (i == BottomSheetBehavior.STATE_COLLAPSED) {
+                    if (i == STATE_COLLAPSED) {
                         notesLayout.setPadding(notesLayout.getPaddingLeft(),
                                 (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 50, getResources().getDisplayMetrics()),
                                 notesLayout.getPaddingRight(), notesLayout.getPaddingBottom());
-                        lp.setMarginEnd(0);
+                        moveZoomLayout(false);
                     } else {
                         // Remove padding when in landscape mode and expanded
                         notesLayout.setPadding(notesLayout.getPaddingLeft(), 0, notesLayout.getPaddingRight(), notesLayout.getPaddingBottom());
                         // make space for Bottom Sheet
-                        lp.setMarginEnd(background.getWidth() / 2);
+                        moveZoomLayout(true);
                     }
-                    zoomLayout.setLayoutParams(lp);
                 }
             }
 
@@ -292,7 +296,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
         bottomSheetBehavior.setGestureInsetBottomIgnored(true);
         bottomSheetBehavior.setFitToContents(false);
-        bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+        bottomSheetBehavior.setState(STATE_COLLAPSED);
 
         // Orientation specific changes
         if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
@@ -310,7 +314,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
         // clicking behavior
         notesBackground.setOnClickListener(view -> {
-            if (bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_COLLAPSED) {
+            if (bottomSheetBehavior.getState() == STATE_COLLAPSED) {
                 bottomSheetBehavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
             }
         });
@@ -363,7 +367,6 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     }
 
     private void hideBottomSheet(boolean editLayoutOpen){
-        // Only hide in landscape mode
         if (editLayoutOpen){
             if (!(getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE)){
                 notesLayout.setVisibility(View.GONE);
@@ -376,6 +379,24 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private void enableBottomSheet(){
         if (showNotes){
             notesLayout.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void moveZoomLayout(boolean expanded){
+        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE){
+            if (expanded){
+                if (!(bottomSheetBehavior.getState() == STATE_COLLAPSED) && showNotes){
+                    CoordinatorLayout.LayoutParams lp = (CoordinatorLayout.LayoutParams) zoomLayout.getLayoutParams();
+                    // make space for Bottom Sheet
+                    lp.setMarginEnd(background.getWidth() / 2);
+                    zoomLayout.setLayoutParams(lp);
+                }
+            } else {
+                CoordinatorLayout.LayoutParams lp = (CoordinatorLayout.LayoutParams) zoomLayout.getLayoutParams();
+                // make space for Bottom Sheet
+                lp.setMarginEnd(0);
+                zoomLayout.setLayoutParams(lp);
+            }
         }
     }
 
