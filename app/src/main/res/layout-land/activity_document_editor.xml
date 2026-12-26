@@ -193,6 +193,7 @@
                 android:id="@+id/notes_container"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:layout_marginStart="500dp"
                 android:paddingTop="50dp"
                 app:behavior_hideable="false"
                 app:behavior_peekHeight="100dp"

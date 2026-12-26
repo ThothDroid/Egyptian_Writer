@@ -267,8 +267,15 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
         bottomSheetBehavior.setGestureInsetBottomIgnored(true);
         bottomSheetBehavior.setFitToContents(false);
-        bottomSheetBehavior.setHalfExpandedRatio(0.5f);
         bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
+
+        // Orientation specific changes
+        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            // Skip half expanded
+            bottomSheetBehavior.setHalfExpandedRatio(0.999999f);
+        } else {
+            bottomSheetBehavior.setHalfExpandedRatio(0.5f);
+        }
 
         // clicking behavior
         notesBackground.setOnClickListener(view -> {
