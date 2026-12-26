@@ -35,12 +35,14 @@ public class ViewNotesFragment extends Fragment implements FileListener {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        viewModel = new ViewModelProvider(requireActivity()).get(EditorViewModel.class);
+
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        viewModel = new ViewModelProvider(requireActivity()).get(EditorViewModel.class);
+
         // Inflate the layout for this fragment
         binding = FragmentViewNotesBinding.inflate(inflater, container, false);
 
