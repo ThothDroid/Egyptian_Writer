@@ -73,6 +73,8 @@ public class FileMaster {
     public static final String TAG_NAME_NOTES = "notes";
     public static final String TAG_NAME_NOTES_TEXT = "text";
     public static final String TAG_NAME_NOTES_IMAGE_LINK = "image-link";
+    public static final String ATTR_IMAGE_LINK_SOURCE = "src";
+    public static final String ATTR_IMAGE_LINK_NAME = "name";
     public static final String TAG_NAME_ITEM = "item";
     public static final String ATTR_TYPE = "type";
 

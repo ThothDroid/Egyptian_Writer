@@ -1,9 +1,15 @@
 package com.blueapps.egyptianwriter.editor.document.notes;
 
+import static com.blueapps.egyptianwriter.editor.document.FileMaster.ATTR_IMAGE_LINK_NAME;
+import static com.blueapps.egyptianwriter.editor.document.FileMaster.ATTR_IMAGE_LINK_SOURCE;
 import static com.blueapps.egyptianwriter.editor.document.FileMaster.TAG_NAME_NOTES;
+import static com.blueapps.egyptianwriter.editor.document.FileMaster.TAG_NAME_NOTES_IMAGE_LINK;
 import static com.blueapps.egyptianwriter.editor.document.FileMaster.TAG_NAME_NOTES_TEXT;
 import static com.blueapps.egyptianwriter.editor.document.notes.NoteParser.getElementFromString;
 
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.text.SpannableStringBuilder;
 
 import com.blueapps.egyptianwriter.editor.document.FileListener;
@@ -13,6 +19,8 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import java.io.File;
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 import javax.xml.parsers.DocumentBuilder;
@@ -28,6 +36,7 @@ public class NotesManager {
     // Content
     private String content;
     private Element contentElement;
+    private ArrayList<ImageLink> imageLinks = new ArrayList<>();
 
     public NotesManager(Document notes) {
         this.notes = notes;
@@ -46,6 +55,19 @@ public class NotesManager {
                 content =  NoteParser.getUnformattedString(contentElement);
             }
         }
+
+        // extract image links
+        NodeList imageLinkNodes = notesElement.getElementsByTagName(TAG_NAME_NOTES_IMAGE_LINK);
+        for (int i = 0; i < imageLinkNodes.getLength(); i++) {
+            Node imageNode = imageLinkNodes.item(i);
+            if (imageNode instanceof Element) {
+                Element imageElement = (Element) imageNode;
+                String source = imageElement.getAttribute(ATTR_IMAGE_LINK_SOURCE);
+                String name = imageElement.getAttribute(ATTR_IMAGE_LINK_NAME);
+                imageLinks.add(new ImageLink(source, name));
+            }
+        }
+
     }
 
     public void updateDocument(){
@@ -94,4 +116,25 @@ public class NotesManager {
         this.listeners = fileListeners;
     }
 
+
+    public class ImageLink {
+
+        public String source;
+        public String myName;
+
+        public ImageLink(String source, String myName){
+            this.source = source;
+            this.myName = myName;
+        }
+
+        public Bitmap getImage(Context context, String documentName){
+            File folder = new File(context.getFilesDir() + "/Images/" + documentName);
+            File image = new File(folder, source);
+
+            if (image.exists()){
+                return BitmapFactory.decodeFile(image.getAbsolutePath());
+            }
+            return null;
+        }
+    }
 }
