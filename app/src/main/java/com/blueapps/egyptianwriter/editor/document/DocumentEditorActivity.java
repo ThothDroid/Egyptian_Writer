@@ -22,6 +22,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.graphics.Insets;
 import androidx.core.util.TypedValueCompat;
 import androidx.core.view.ViewCompat;
@@ -259,6 +260,16 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 } else {
                     noteTitle.setText(getString(R.string.notes_title));
                 }
+                // Remove padding when in landscape mode and expanded
+                if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE){
+                    if (i == BottomSheetBehavior.STATE_HALF_EXPANDED || i == BottomSheetBehavior.STATE_EXPANDED) {
+                        notesLayout.setPadding(notesLayout.getPaddingLeft(), 0, notesLayout.getPaddingRight(), notesLayout.getPaddingBottom());
+                    } else {
+                        notesLayout.setPadding(notesLayout.getPaddingLeft(),
+                                (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 50, getResources().getDisplayMetrics()),
+                                notesLayout.getPaddingRight(), notesLayout.getPaddingBottom());
+                    }
+                }
             }
 
             @Override
@@ -273,6 +284,12 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
             // Skip half expanded
             bottomSheetBehavior.setHalfExpandedRatio(0.999999f);
+            // Make sure it's on the right half of the screen
+            background.post(() -> {
+                CoordinatorLayout.LayoutParams lp = (CoordinatorLayout.LayoutParams) notesLayout.getLayoutParams();
+                lp.setMarginStart(background.getWidth() / 2);
+                notesLayout.setLayoutParams(lp);
+            });
         } else {
             bottomSheetBehavior.setHalfExpandedRatio(0.5f);
         }
