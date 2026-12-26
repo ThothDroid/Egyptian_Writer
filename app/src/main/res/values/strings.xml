@@ -96,4 +96,6 @@
     <string name="notes_images_title">Attach images to document:</string>
     <string name="notes_title_show_notes">Show Notes</string>
     <string name="notes_title">Notes from this document:</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

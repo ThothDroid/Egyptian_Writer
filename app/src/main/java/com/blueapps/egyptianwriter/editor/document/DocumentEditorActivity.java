@@ -38,6 +38,7 @@ import com.blueapps.egyptianwriter.dashboard.documents.DocumentFragment;
 import com.blueapps.egyptianwriter.databinding.ActivityDocumentEditorBinding;
 import com.blueapps.egyptianwriter.editor.document.edit.EditFragment;
 import com.blueapps.egyptianwriter.editor.document.notes.NotesFragment;
+import com.blueapps.egyptianwriter.editor.document.notes.ViewNotesFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesManager;
 import com.blueapps.glpyhconverter.GlyphConverter;
@@ -84,7 +85,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private FrameLayout notesLayout;
     private ConstraintLayout notesBackground;
     private TextView noteTitle;
-    private TextView notesText;
+    private FragmentContainerView notesContent;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -131,7 +132,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         buttonSettings = binding.buttonSettings;
         buttonNotes = binding.buttonNotes;
         zoomLayout = binding.zoom;
-        notesText = binding.notesText;
+        notesContent = binding.notesContent;
         noteTitle = binding.viewNotesTitle;
         notesLayout = binding.notesContainer;
         notesBackground = binding.backgroundContainer;
@@ -205,7 +206,6 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 // Hide bottom sheet when no notes
                 SpannableStringBuilder noteString = viewModel.getFileMaster().getFormattingNotesText();
                 if (noteString.length() > 0) {
-                    notesText.setText(noteString);
                     showNotes = true;
                     enableBottomSheet();
                 } else {
@@ -322,12 +322,16 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         // Hide bottom sheet when no notes
         SpannableStringBuilder notes = viewModel.getFileMaster().getFormattingNotesText();
         if (notes.length() > 0 && viewModel.getMode() == MODE_READ) {
-            notesText.setText(notes);
             showNotes = true;
         } else {
             hideBottomSheet(false);
             showNotes = false;
         }
+
+        // Init notes
+        FragmentTransaction transaction1 = fragmentManager.beginTransaction();
+        transaction1.replace(notesContent.getId(), new ViewNotesFragment());
+        transaction1.commit();
 
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();
         imageButtonGroup.addImageButton(buttonWrite);
