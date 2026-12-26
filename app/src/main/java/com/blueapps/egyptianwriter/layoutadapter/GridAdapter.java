@@ -26,7 +26,7 @@ public class GridAdapter {
 
         grid.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             int width = grid.getWidth();
-            int columnCount = (int) (width / minLengthPx);
+            int columnCount = Math.max(1, (int) (width / minLengthPx)); // To prevent a column count of zero
             gridManager.setSpanCount(columnCount);
         });
     }
