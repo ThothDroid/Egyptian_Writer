@@ -204,7 +204,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
             @Override
             public void onNotesChanged(Document notes) {
                 // Hide bottom sheet when no notes
-                SpannableStringBuilder noteString = viewModel.getFileMaster().getFormattingNotesText();
+                SpannableStringBuilder noteString = viewModel.getFileMaster().getNotesManager().getFormattedContent();
                 if (noteString.length() > 0) {
                     showNotes = true;
                     enableBottomSheet();
@@ -320,7 +320,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         });
 
         // Hide bottom sheet when no notes
-        SpannableStringBuilder notes = viewModel.getFileMaster().getFormattingNotesText();
+        SpannableStringBuilder notes = viewModel.getFileMaster().getNotesManager().getFormattedContent();
         if (notes.length() > 0 && viewModel.getMode() == MODE_READ) {
             showNotes = true;
         } else {

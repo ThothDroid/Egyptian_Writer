@@ -49,16 +49,12 @@ public class NotesFragment extends Fragment {
         recyclerView = binding.images;
         editNotes = binding.editNotes;
 
-        editNotes.setText(viewModel.getFileMaster().getNotesText());
+        editNotes.setText(viewModel.getFileMaster().getNotesManager().getContent());
         editNotes.addTextChangedListener(new TextWatcher() {
             @Override
             public void afterTextChanged(Editable editable) {
                 if (viewModel.isNoIssue()) {
-                    try {
-                        viewModel.getFileMaster().setNotesText(String.valueOf(editNotes.getText()));
-                    } catch (ParserConfigurationException e) {
-                        e.printStackTrace();
-                    }
+                    viewModel.getFileMaster().getNotesManager().setContent(String.valueOf(editNotes.getText()));
                 }
             }
 

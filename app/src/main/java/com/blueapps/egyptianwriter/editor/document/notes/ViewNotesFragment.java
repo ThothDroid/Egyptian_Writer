@@ -60,7 +60,7 @@ public class ViewNotesFragment extends Fragment implements FileListener {
         imageRecycler = binding.viewImages;
 
         // Set text initially
-        notesText.setText(viewModel.getFileMaster().getFormattingNotesText());
+        notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
 
         ArrayList<ImageData> imageList = new ArrayList<>();
         imageList.add(new ImageData());
@@ -115,6 +115,6 @@ public class ViewNotesFragment extends Fragment implements FileListener {
 
     @Override
     public void onNotesChanged(Document notes) {
-        notesText.setText(viewModel.getFileMaster().getFormattingNotesText());
+        notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
     }
 }
