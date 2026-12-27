@@ -67,8 +67,8 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
             ImageLink link = (ImageLink) imageData;
 
             holder.binding.image.setImageBitmap(thumbnailCache.get(link.getId()));
-            holder.bind(link, executorService
-                        , new ImageTask(imageData, activity, recyclerView, "Biography of Khnumhotep, prince of Beni Hasan", imageSize, link.getId(), position, this));
+            holder.bind(link, executorService,
+                    new ImageTask(imageData, activity, recyclerView, "Biography of Khnumhotep, prince of Beni Hasan", imageSize, link.getId(), position, this));
         }
     }
 
