@@ -79,7 +79,7 @@ public class NotesFragment extends Fragment {
         GridLayoutManager gridLayoutManager = new GridLayoutManager(getContext(), 4);
         recyclerView.setLayoutManager(gridLayoutManager);
         adaptGridMin(getContext(), recyclerView, 120, (GridLayoutManager) recyclerView.getLayoutManager());
-        recyclerView.setAdapter(new ImageGridAdapter(getActivity(), gridLayoutManager, imageList));
+        recyclerView.setAdapter(new ImageGridAdapter(getActivity(), gridLayoutManager, imageList, ""));
 
         // Make RecyclerView compatible with NestedScrollView
         recyclerView.post(() -> {
