@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
@@ -66,7 +67,12 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
         if (imageData instanceof ImageLink) {
             ImageLink link = (ImageLink) imageData;
 
-            holder.binding.image.setImageBitmap(thumbnailCache.get(link.getId()));
+            Bitmap bitmap = thumbnailCache.get(link.getId());
+            if (bitmap != null) {
+                holder.binding.image.setImageBitmap(bitmap);
+            } else {
+                holder.binding.image.setImageDrawable(new ColorDrawable(activity.getColor(R.color.l_windowBackground)));
+            }
             holder.bind(link, executorService,
                     new ImageTask(imageData, activity, recyclerView, "Biography of Khnumhotep, prince of Beni Hasan", imageSize, link.getId(), position, this));
         }
