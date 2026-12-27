@@ -62,13 +62,8 @@ public class ViewNotesFragment extends Fragment {
         // Set text initially
         notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
 
-        ArrayList<ImageData> imageList = new ArrayList<>();
-        imageList.add(new ImageData());
-        imageList.add(new ImageData());
-        imageList.add(new ImageData());
-        imageList.add(new ImageData());
-
         // init RecyclerView
+        ArrayList<ImageData> imageList = viewModel.getFileMaster().getNotesManager().getImageLinks();
         imageRecycler.setLayoutManager(new GridLayoutManager(getContext(), 4));
         adaptGridMin(getContext(), imageRecycler, 120, (GridLayoutManager) imageRecycler.getLayoutManager());
         imageRecycler.setAdapter(new ImageGridAdapter(imageList));

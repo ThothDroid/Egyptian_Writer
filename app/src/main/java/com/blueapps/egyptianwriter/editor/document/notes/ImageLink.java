@@ -1,0 +1,28 @@
+package com.blueapps.egyptianwriter.editor.document.notes;
+
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+
+import java.io.File;
+
+public class ImageLink extends ImageData {
+
+    public String source;
+    public String myName;
+
+    public ImageLink(String source, String myName){
+        this.source = source;
+        this.myName = myName;
+    }
+
+    public Bitmap getImage(Context context, String documentName){
+        File folder = new File(context.getFilesDir() + "/Images/" + documentName);
+        File image = new File(folder, source);
+
+        if (image.exists()){
+            return BitmapFactory.decodeFile(image.getAbsolutePath());
+        }
+        return null;
+    }
+}

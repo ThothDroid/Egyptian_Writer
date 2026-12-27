@@ -36,7 +36,7 @@ public class NotesManager {
     // Content
     private String content;
     private Element contentElement;
-    private ArrayList<ImageLink> imageLinks = new ArrayList<>();
+    private ArrayList<ImageData> imageLinks = new ArrayList<>();
 
     public NotesManager(Document notes) {
         this.notes = notes;
@@ -112,29 +112,11 @@ public class NotesManager {
         updateDocument();
     }
 
-    public void addNoteListener(NotesListener noteListener){
-        this.listeners.add(noteListener);
+    public ArrayList<ImageData> getImageLinks() {
+        return imageLinks;
     }
 
-
-    public class ImageLink {
-
-        public String source;
-        public String myName;
-
-        public ImageLink(String source, String myName){
-            this.source = source;
-            this.myName = myName;
-        }
-
-        public Bitmap getImage(Context context, String documentName){
-            File folder = new File(context.getFilesDir() + "/Images/" + documentName);
-            File image = new File(folder, source);
-
-            if (image.exists()){
-                return BitmapFactory.decodeFile(image.getAbsolutePath());
-            }
-            return null;
-        }
+    public void addNoteListener(NotesListener noteListener){
+        this.listeners.add(noteListener);
     }
 }
