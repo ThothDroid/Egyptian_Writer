@@ -102,12 +102,12 @@ public class ViewNotesFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
-        imageGridAdapter.start(1);
+        if (imageGridAdapter != null) imageGridAdapter.start(1);
     }
 
     @Override
     public void onStop() {
         super.onStop();
-        imageGridAdapter.shutdown();
+        if (imageGridAdapter != null) imageGridAdapter.shutdown();
     }
 }
