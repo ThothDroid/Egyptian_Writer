@@ -38,6 +38,7 @@ import com.blueapps.egyptianwriter.dashboard.documents.DocumentFragment;
 import com.blueapps.egyptianwriter.databinding.ActivityDocumentEditorBinding;
 import com.blueapps.egyptianwriter.editor.document.edit.EditFragment;
 import com.blueapps.egyptianwriter.editor.document.notes.NotesFragment;
+import com.blueapps.egyptianwriter.editor.document.notes.NotesManager;
 import com.blueapps.egyptianwriter.editor.document.notes.ViewNotesFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesFragment;
 import com.blueapps.egyptianwriter.editor.document.properties.PropertiesManager;
@@ -320,12 +321,15 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
         });
 
         // Hide bottom sheet when no notes
-        SpannableStringBuilder notes = viewModel.getFileMaster().getNotesManager().getFormattedContent();
-        if (notes.length() > 0 && viewModel.getMode() == MODE_READ) {
-            showNotes = true;
-        } else {
-            hideBottomSheet(false);
-            showNotes = false;
+        NotesManager notesManager = viewModel.getFileMaster().getNotesManager();
+        if (notesManager != null) {
+            SpannableStringBuilder notes = notesManager.getFormattedContent();
+            if (notes.length() > 0 && viewModel.getMode() == MODE_READ) {
+                showNotes = true;
+            } else {
+                hideBottomSheet(false);
+                showNotes = false;
+            }
         }
 
         // Init notes
