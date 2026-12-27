@@ -27,7 +27,7 @@ import org.w3c.dom.Document;
 
 import java.util.ArrayList;
 
-public class ViewNotesFragment extends Fragment implements FileListener {
+public class ViewNotesFragment extends Fragment {
 
     private FragmentViewNotesBinding binding;
     private EditorViewModel viewModel;
@@ -88,33 +88,10 @@ public class ViewNotesFragment extends Fragment implements FileListener {
         });
 
         // receive updates
-        viewModel.getFileMaster().addFileListener(this);
+        viewModel.getFileMaster().getNotesManager().addNoteListener(() -> {
+            notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
+        });
 
         return binding.getRoot();
-    }
-
-    @Override
-    public void onGlyphXChanged(Document GlyphX) {
-
-    }
-
-    @Override
-    public void onMdCChanged(String mdc) {
-
-    }
-
-    @Override
-    public void onMdCError() {
-
-    }
-
-    @Override
-    public void onSettingsChanged(Document settings) {
-
-    }
-
-    @Override
-    public void onNotesChanged(Document notes) {
-        notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
     }
 }

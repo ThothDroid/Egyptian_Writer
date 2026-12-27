@@ -9,6 +9,7 @@ import android.view.View;
 
 import com.blueapps.egyptianwriter.R;
 import com.blueapps.egyptianwriter.editor.document.notes.NoteParser;
+import com.blueapps.egyptianwriter.editor.document.notes.NotesListener;
 import com.blueapps.egyptianwriter.editor.document.notes.NotesManager;
 import com.blueapps.egyptianwriter.issuecenter.Issue;
 import com.blueapps.glpyhconverter.GlyphConverter;
@@ -42,7 +43,7 @@ import javax.xml.transform.TransformerFactory;
 import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.stream.StreamResult;
 
-public class FileMaster {
+public class FileMaster implements NotesListener {
 
     private final File file;
     private final File path;
@@ -94,35 +95,6 @@ public class FileMaster {
     private void constructor(Activity context, View anchor){
         this.context = context;
         this.anchor = anchor;
-
-        listeners.add(new FileListener() {
-            @Override
-            public void onGlyphXChanged(Document GlyphX) {
-
-            }
-
-            @Override
-            public void onMdCChanged(String mdc) {
-
-            }
-
-            @Override
-            public void onMdCError() {
-
-            }
-
-            @Override
-            public void onSettingsChanged(Document settings) {
-
-            }
-
-            @Override
-            public void onNotesChanged(Document notes) {
-                // Apply changes to file
-                applyContentToDocument();
-                new Thread(new FileChanger(file, rootDocument)).start();
-            }
-        });
     }
 
     // The printStackTraceCalls are only in addition to the error handling
@@ -215,7 +187,7 @@ public class FileMaster {
                             notes.appendChild(notes.adoptNode(noteNode));
 
                             notesManager = new NotesManager(notes);
-                            notesManager.setFileListeners(listeners);
+                            notesManager.addNoteListener(this);
                             notesManager.extractData();
                         }
                     }
@@ -431,5 +403,12 @@ public class FileMaster {
             // TODO: Error handling
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public void onNotesChanged() {
+        // Apply changes to file
+        applyContentToDocument();
+        new Thread(new FileChanger(file, rootDocument)).start();
     }
 }

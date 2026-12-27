@@ -30,7 +30,7 @@ import javax.xml.parsers.ParserConfigurationException;
 public class NotesManager {
 
     private Document notes;
-    private ArrayList<FileListener> listeners = new ArrayList<>();
+    private ArrayList<NotesListener> listeners = new ArrayList<>();
 
 
     // Content
@@ -79,12 +79,12 @@ public class NotesManager {
             Element rootElement = notes.createElement(TAG_NAME_NOTES);
 
             // Text
-            rootElement.appendChild(contentElement);
+            rootElement.appendChild(notes.adoptNode(contentElement));
 
             notes.appendChild(rootElement);
 
-            for (FileListener listener: listeners){
-                listener.onNotesChanged(this.notes);
+            for (NotesListener listener: listeners){
+                listener.onNotesChanged();
             }
         } catch (ParserConfigurationException e) {
             e.printStackTrace();
@@ -112,8 +112,8 @@ public class NotesManager {
         updateDocument();
     }
 
-    public void setFileListeners(ArrayList<FileListener> fileListeners){
-        this.listeners = fileListeners;
+    public void addNoteListener(NotesListener noteListener){
+        this.listeners.add(noteListener);
     }
 
 
