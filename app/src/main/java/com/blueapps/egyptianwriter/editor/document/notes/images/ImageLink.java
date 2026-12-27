@@ -8,9 +8,9 @@ import java.io.File;
 
 public class ImageLink extends ImageData {
 
-    public String source;
-    public String myName;
-    public int id;
+    private String source;
+    private String myName;
+    private int id;
 
     public ImageLink(String source, String myName, int id){
         this.source = source;
@@ -24,6 +24,10 @@ public class ImageLink extends ImageData {
 
     public String getName(){
         return myName;
+    }
+
+    public String getSource(){
+        return source;
     }
 
     public Bitmap getImage(Context context, String documentName){

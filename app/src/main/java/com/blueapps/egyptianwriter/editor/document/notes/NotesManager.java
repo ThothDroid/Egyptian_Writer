@@ -79,6 +79,17 @@ public class NotesManager {
             // Text
             rootElement.appendChild(notes.adoptNode(contentElement));
 
+            // image links
+            for (ImageData imageData: imageLinks) {
+                if (imageData instanceof ImageLink) {
+                    ImageLink link = (ImageLink) imageData;
+                    Element imageElement = notes.createElement(TAG_NAME_NOTES_IMAGE_LINK);
+                    imageElement.setAttribute(ATTR_IMAGE_LINK_SOURCE, link.getSource());
+                    imageElement.setAttribute(ATTR_IMAGE_LINK_NAME, link.getName());
+                    rootElement.appendChild(imageElement);
+                }
+            }
+
             notes.appendChild(rootElement);
 
             for (NotesListener listener: listeners){
