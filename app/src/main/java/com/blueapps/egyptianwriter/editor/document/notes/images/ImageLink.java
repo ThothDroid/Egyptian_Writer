@@ -1,4 +1,4 @@
-package com.blueapps.egyptianwriter.editor.document.notes;
+package com.blueapps.egyptianwriter.editor.document.notes.images;
 
 import android.content.Context;
 import android.graphics.Bitmap;

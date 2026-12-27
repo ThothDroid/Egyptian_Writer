@@ -7,20 +7,16 @@ import static com.blueapps.egyptianwriter.editor.document.FileMaster.TAG_NAME_NO
 import static com.blueapps.egyptianwriter.editor.document.FileMaster.TAG_NAME_NOTES_TEXT;
 import static com.blueapps.egyptianwriter.editor.document.notes.NoteParser.getElementFromString;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.text.SpannableStringBuilder;
 
-import com.blueapps.egyptianwriter.editor.document.FileListener;
+import com.blueapps.egyptianwriter.editor.document.notes.images.ImageData;
+import com.blueapps.egyptianwriter.editor.document.notes.images.ImageLink;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-import java.io.File;
-import java.nio.file.Path;
 import java.util.ArrayList;
 
 import javax.xml.parsers.DocumentBuilder;

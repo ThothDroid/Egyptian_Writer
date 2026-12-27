@@ -1,19 +1,12 @@
-package com.blueapps.egyptianwriter.editor.document.notes;
+package com.blueapps.egyptianwriter.editor.document.notes.images;
 
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.blueapps.egyptianwriter.R;
-import com.blueapps.egyptianwriter.dashboard.signlist.SignData;
 import com.blueapps.egyptianwriter.databinding.ImageItemBinding;
-import com.blueapps.egyptianwriter.databinding.SignCardBinding;
 
 import java.util.ArrayList;
 

@@ -16,14 +16,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
-import com.blueapps.egyptianwriter.R;
 import com.blueapps.egyptianwriter.databinding.FragmentViewNotesBinding;
 import com.blueapps.egyptianwriter.editor.document.EditorViewModel;
-import com.blueapps.egyptianwriter.editor.document.FileListener;
+import com.blueapps.egyptianwriter.editor.document.notes.images.ImageData;
+import com.blueapps.egyptianwriter.editor.document.notes.images.ImageGridAdapter;
 
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
-import org.w3c.dom.Document;
 
 import java.util.ArrayList;
 

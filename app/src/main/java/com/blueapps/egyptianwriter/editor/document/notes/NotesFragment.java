@@ -21,10 +21,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.blueapps.egyptianwriter.databinding.FragmentNotesBinding;
 import com.blueapps.egyptianwriter.editor.document.EditorViewModel;
+import com.blueapps.egyptianwriter.editor.document.notes.images.ImageData;
+import com.blueapps.egyptianwriter.editor.document.notes.images.ImageGridAdapter;
 
 import java.util.ArrayList;
-
-import javax.xml.parsers.ParserConfigurationException;
 
 public class NotesFragment extends Fragment {
 
