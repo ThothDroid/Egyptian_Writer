@@ -5,13 +5,18 @@ import android.app.ActivityManager;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.collection.LruCache;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.blueapps.egyptianwriter.R;
+import com.blueapps.egyptianwriter.dashboard.signlist.RecyclerViewAdapter;
+import com.blueapps.egyptianwriter.dashboard.signlist.SignData;
 import com.blueapps.egyptianwriter.databinding.ImageItemBinding;
 
 import java.util.ArrayList;
@@ -21,13 +26,16 @@ import java.util.concurrent.Executors;
 public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.RecyclerViewHolder> {
 
     private final ArrayList<ImageData> imageList;
+    private RecyclerView recyclerView;
+    private GridLayoutManager layoutManager;
     private final LruCache<Integer, Bitmap> thumbnailCache;
     private ExecutorService executorService;
     private Activity activity;
 
-    public ImageGridAdapter(Activity activity, ArrayList<ImageData> imageList){
+    public ImageGridAdapter(Activity activity, GridLayoutManager layoutManager, ArrayList<ImageData> imageList){
         this.imageList = imageList;
         this.activity = activity;
+        this.layoutManager = layoutManager;
 
         // Init cache
         ActivityManager am = (ActivityManager) activity.getSystemService(Context.ACTIVITY_SERVICE);
@@ -52,14 +60,58 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerViewHolder holder, int position) {
-        // Set the data to textView and ImageView.
         ImageData imageData = imageList.get(position);
-        if (imageData instanceof ImageLink) {
-            ImageLink imageLink = (ImageLink) imageData;
+        int imageSize = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 112, activity.getResources().getDisplayMetrics());
 
-            Bitmap bitmap = imageLink.getImage(holder.binding.getRoot().getContext(), "Biography of Khnumhotep, prince of Beni Hasan");
-            holder.binding.image.setImageBitmap(bitmap);
+        if (imageData instanceof ImageLink) {
+            ImageLink link = (ImageLink) imageData;
+
+            holder.binding.image.setImageBitmap(thumbnailCache.get(link.getId()));
+            holder.bind(link, executorService
+                        , new ImageTask(imageData, activity, recyclerView, "Biography of Khnumhotep, prince of Beni Hasan", imageSize, link.getId(), position, this));
         }
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+
+        this.recyclerView = recyclerView;
+
+        // Add scroll listener to update visible items
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+                int firstVisiblePosition = layoutManager.findFirstVisibleItemPosition();
+                int lastVisiblePosition = layoutManager.findLastVisibleItemPosition();
+
+                // Update all currently visible items
+                for (int i = firstVisiblePosition; i <= lastVisiblePosition; i++) {
+                    if (i >= 0 && i < imageList.size()) {
+                        ImageData item = imageList.get(i);
+                        if (item instanceof ImageLink) {
+                            ImageLink link = (ImageLink) item;
+                            int id = link.getId();
+                            Bitmap thumbnail = thumbnailCache.get(id);
+
+                            // If thumbnail is loaded, update the view
+                            if (thumbnail != null) {
+                                RecyclerView.ViewHolder vh = layoutManager.findViewByPosition(i) != null
+                                        ? recyclerView.findViewHolderForAdapterPosition(i)
+                                        : null;
+
+                                if (vh != null) {
+                                    ((RecyclerViewHolder) vh).binding.image.setImageBitmap(thumbnail);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
     }
 
     @Override
@@ -89,6 +141,16 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
         public RecyclerViewHolder(ImageItemBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
+        }
+
+        public void bind(ImageLink imageLink, ExecutorService executorService, ImageTask imageTask){
+            // Store the item's ID in the view for later verification
+            this.itemView.setTag(R.id.item_id, imageLink.getId());
+
+            // Load data asynchronously
+            if (!executorService.isShutdown()) {
+                executorService.submit(imageTask);
+            }
         }
     }
 

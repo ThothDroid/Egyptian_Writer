@@ -14,17 +14,21 @@ public class ImageTask implements Runnable {
 
     private final ImageData image;
     private final Activity activity;
+    private final RecyclerView recyclerView;
     private final String documentName;
     private final int size;
     private final int id;
+    private final int index;
     private final ImageGridAdapter adapter;
 
-    public ImageTask(ImageData image, Activity activity, String documentName, int size, int id, ImageGridAdapter adapter){
+    public ImageTask(ImageData image, Activity activity, RecyclerView recyclerView, String documentName, int size, int id, int index, ImageGridAdapter adapter){
         this.image = image;
         this.activity = activity;
+        this.recyclerView = recyclerView;
         this.documentName = documentName;
         this.size = size;
         this.id = id;
+        this.index = index;
         this.adapter = adapter;
     }
 
@@ -43,10 +47,10 @@ public class ImageTask implements Runnable {
             // update UI
             activity.runOnUiThread(() -> {
                 // Check if the item is still at the same position
-                /*RecyclerView.ViewHolder viewHolder = recyclerView.findViewHolderForAdapterPosition(index);
+                RecyclerView.ViewHolder viewHolder = recyclerView.findViewHolderForAdapterPosition(index);
                 if (viewHolder != null && (int) viewHolder.itemView.getTag(R.id.item_id) == id) {
-                    ((RecyclerViewAdapter.RecyclerViewHolder) viewHolder).binding.signImage.setImageDrawable(drawable);
-                }*/
+                    ((ImageGridAdapter.RecyclerViewHolder) viewHolder).binding.image.setImageBitmap(thumbnail);
+                }
             });
         }
     }

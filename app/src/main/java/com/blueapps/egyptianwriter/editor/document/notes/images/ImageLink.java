@@ -10,10 +10,16 @@ public class ImageLink extends ImageData {
 
     public String source;
     public String myName;
+    public int id;
 
-    public ImageLink(String source, String myName){
+    public ImageLink(String source, String myName, int id){
         this.source = source;
         this.myName = myName;
+        this.id = id;
+    }
+
+    public int getId(){
+        return id;
     }
 
     public Bitmap getImage(Context context, String documentName){
