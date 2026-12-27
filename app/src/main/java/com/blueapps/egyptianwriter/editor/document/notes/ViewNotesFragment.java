@@ -98,4 +98,10 @@ public class ViewNotesFragment extends Fragment {
         super.onStart();
         imageGridAdapter.start(1);
     }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        imageGridAdapter.shutdown();
+    }
 }
