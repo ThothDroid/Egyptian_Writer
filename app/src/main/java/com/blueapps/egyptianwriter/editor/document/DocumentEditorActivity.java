@@ -330,6 +330,8 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 hideBottomSheet(false);
                 showNotes = false;
             }
+        } else {
+            notesLayout.setVisibility(View.GONE);
         }
 
         // Init notes
