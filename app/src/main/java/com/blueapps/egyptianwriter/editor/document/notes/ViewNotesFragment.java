@@ -76,7 +76,7 @@ public class ViewNotesFragment extends Fragment {
             int spanCount = layoutManager.getSpanCount();
             int itemCount = imageRecycler.getAdapter().getItemCount();
 
-            int itemHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 120, getResources().getDisplayMetrics());
+            int itemHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 150, getResources().getDisplayMetrics());
 
             int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
             ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) imageRecycler.getLayoutParams();

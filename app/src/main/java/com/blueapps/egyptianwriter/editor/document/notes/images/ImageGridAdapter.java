@@ -69,6 +69,8 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
         if (imageData instanceof ImageLink) {
             ImageLink link = (ImageLink) imageData;
 
+            holder.binding.name.setText(link.getName());
+
             Bitmap bitmap = thumbnailCache.get(link.getId());
             if (bitmap != null) {
                 holder.binding.image.setImageBitmap(bitmap);

@@ -22,6 +22,10 @@ public class ImageLink extends ImageData {
         return id;
     }
 
+    public String getName(){
+        return myName;
+    }
+
     public Bitmap getImage(Context context, String documentName){
         File folder = new File(context.getFilesDir() + "/Images/" + documentName);
         File image = new File(folder, source);
