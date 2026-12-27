@@ -31,6 +31,8 @@ public class NotesFragment extends Fragment {
     private FragmentNotesBinding binding;
 
     private EditorViewModel viewModel;
+    private ImageGridAdapter imageGridAdapter;
+    private String documentName;
 
 
     // Views
@@ -49,7 +51,6 @@ public class NotesFragment extends Fragment {
         recyclerView = binding.images;
         editNotes = binding.editNotes;
 
-        editNotes.setText(viewModel.getFileMaster().getNotesManager().getContent());
         editNotes.addTextChangedListener(new TextWatcher() {
             @Override
             public void afterTextChanged(Editable editable) {
@@ -69,39 +70,57 @@ public class NotesFragment extends Fragment {
             }
         });
 
+        // Set text initially
+        NotesManager notesManager = viewModel.getFileMaster().getNotesManager();
+        if (notesManager != null) {
+            editNotes.setText(notesManager.getContent());
 
-        ArrayList<ImageData> imageList = new ArrayList<>();
-        imageList.add(new ImageData());
-        imageList.add(new ImageData());
-        imageList.add(new ImageData());
-        imageList.add(new ImageData());
+            // init RecyclerView
+            ArrayList<ImageData> imageList = viewModel.getFileMaster().getNotesManager().getImageLinks();
 
-        GridLayoutManager gridLayoutManager = new GridLayoutManager(getContext(), 4);
-        recyclerView.setLayoutManager(gridLayoutManager);
-        adaptGridMin(getContext(), recyclerView, 120, (GridLayoutManager) recyclerView.getLayoutManager());
-        recyclerView.setAdapter(new ImageGridAdapter(getActivity(), gridLayoutManager, imageList, ""));
+            GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 4);
+            recyclerView.setLayoutManager(layoutManager);
+            adaptGridMin(getContext(), recyclerView, 120, layoutManager);
+            imageGridAdapter = new ImageGridAdapter(getActivity(), layoutManager, imageList, documentName);
+            recyclerView.setAdapter(imageGridAdapter);
 
-        // Make RecyclerView compatible with NestedScrollView
-        recyclerView.post(() -> {
-            GridLayoutManager layoutManager = (GridLayoutManager) recyclerView.getLayoutManager();
-            int spanCount = layoutManager.getSpanCount();
-            int itemCount = recyclerView.getAdapter().getItemCount();
+            // Make RecyclerView compatible with NestedScrollView
+            recyclerView.post(() -> {
+                int spanCount = layoutManager.getSpanCount();
+                int itemCount = recyclerView.getAdapter().getItemCount();
 
-            int itemHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 120, getResources().getDisplayMetrics());
+                int itemHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 150, getResources().getDisplayMetrics());
 
-            int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
-            ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) recyclerView.getLayoutParams();
-            params.height = totalHeight;
-            recyclerView.setLayoutParams(params);
-        });
+                int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
+                ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) recyclerView.getLayoutParams();
+                params.height = totalHeight;
+                recyclerView.setLayoutParams(params);
+            });
+        }
 
 
         return binding.getRoot();
+    }
+
+    public void setDocumentName(String documentName) {
+        this.documentName = documentName;
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        if (imageGridAdapter != null) imageGridAdapter.start(1);
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
+        if (imageGridAdapter != null) imageGridAdapter.shutdown();
     }
 }

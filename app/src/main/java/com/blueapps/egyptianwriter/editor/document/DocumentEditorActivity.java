@@ -66,6 +66,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
     private FragmentManager fragmentManager;
 
     private String filename = "";
+    private String name;
     private boolean showNotes = false;
     private BottomSheetBehavior<FrameLayout> bottomSheetBehavior;
 
@@ -112,7 +113,7 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
         // get Extras
         Intent intent = getIntent();
-        String name = intent.getStringExtra(DocumentFragment.KEY_NAME);
+        name = intent.getStringExtra(DocumentFragment.KEY_NAME);
         filename = intent.getStringExtra(DocumentFragment.KEY_FILE_NAME);
 
         // get ViewModel
@@ -431,7 +432,9 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
                 transaction.replace(containerView.getId(), new PropertiesFragment());
                 break;
             case 2:
-                transaction.replace(containerView.getId(), new NotesFragment());
+                NotesFragment notesFragment = new NotesFragment();
+                notesFragment.setDocumentName(name);
+                transaction.replace(containerView.getId(), notesFragment);
         }
 
         transaction.commit();
