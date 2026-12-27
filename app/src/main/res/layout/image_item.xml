@@ -21,6 +21,5 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:shapeAppearanceOverlay="@style/RoundedCornersImageView"
-        app:srcCompat="@drawable/ewdoc" />
+        app:shapeAppearanceOverlay="@style/RoundedCornersImageView" />
 </androidx.constraintlayout.widget.ConstraintLayout>

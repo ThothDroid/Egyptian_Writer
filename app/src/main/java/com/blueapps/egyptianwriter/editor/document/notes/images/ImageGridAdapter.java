@@ -1,5 +1,6 @@
 package com.blueapps.egyptianwriter.editor.document.notes.images;
 
+import android.graphics.Bitmap;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
@@ -30,7 +31,13 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
     @Override
     public void onBindViewHolder(@NonNull RecyclerViewHolder holder, int position) {
         // Set the data to textView and ImageView.
-        ImageData recyclerData = imageList.get(position);
+        ImageData imageData = imageList.get(position);
+        if (imageData instanceof ImageLink) {
+            ImageLink imageLink = (ImageLink) imageData;
+
+            Bitmap bitmap = imageLink.getImage(holder.binding.getRoot().getContext(), "Biography of Khnumhotep, prince of Beni Hasan");
+            holder.binding.image.setImageBitmap(bitmap);
+        }
     }
 
     @Override
