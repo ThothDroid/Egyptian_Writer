@@ -60,34 +60,37 @@ public class ViewNotesFragment extends Fragment {
         imageRecycler = binding.viewImages;
 
         // Set text initially
-        notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
+        NotesManager notesManager = viewModel.getFileMaster().getNotesManager();
+        if (notesManager != null) {
+            notesText.setText(notesManager.getFormattedContent());
 
-        // init RecyclerView
-        ArrayList<ImageData> imageList = viewModel.getFileMaster().getNotesManager().getImageLinks();
+            // init RecyclerView
+            ArrayList<ImageData> imageList = viewModel.getFileMaster().getNotesManager().getImageLinks();
 
-        GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 4);
-        imageRecycler.setLayoutManager(layoutManager);
-        adaptGridMin(getContext(), imageRecycler, 120, layoutManager);
-        imageGridAdapter = new ImageGridAdapter(getActivity(), layoutManager, imageList, documentName);
-        imageRecycler.setAdapter(imageGridAdapter);
+            GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 4);
+            imageRecycler.setLayoutManager(layoutManager);
+            adaptGridMin(getContext(), imageRecycler, 120, layoutManager);
+            imageGridAdapter = new ImageGridAdapter(getActivity(), layoutManager, imageList, documentName);
+            imageRecycler.setAdapter(imageGridAdapter);
 
-        // Make RecyclerView compatible with NestedScrollView
-        imageRecycler.post(() -> {
-            int spanCount = layoutManager.getSpanCount();
-            int itemCount = imageRecycler.getAdapter().getItemCount();
+            // Make RecyclerView compatible with NestedScrollView
+            imageRecycler.post(() -> {
+                int spanCount = layoutManager.getSpanCount();
+                int itemCount = imageRecycler.getAdapter().getItemCount();
 
-            int itemHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 150, getResources().getDisplayMetrics());
+                int itemHeight = (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 150, getResources().getDisplayMetrics());
 
-            int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
-            ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) imageRecycler.getLayoutParams();
-            params.height = totalHeight;
-            imageRecycler.setLayoutParams(params);
-        });
+                int totalHeight = (int) Math.ceil((double) itemCount / spanCount) * itemHeight;
+                ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) imageRecycler.getLayoutParams();
+                params.height = totalHeight;
+                imageRecycler.setLayoutParams(params);
+            });
 
-        // receive updates
-        viewModel.getFileMaster().getNotesManager().addNoteListener(() -> {
-            notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
-        });
+            // receive updates
+            viewModel.getFileMaster().getNotesManager().addNoteListener(() -> {
+                notesText.setText(viewModel.getFileMaster().getNotesManager().getFormattedContent());
+            });
+        }
 
         return binding.getRoot();
     }
