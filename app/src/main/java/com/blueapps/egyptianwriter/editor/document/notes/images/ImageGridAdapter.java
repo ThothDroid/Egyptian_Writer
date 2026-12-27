@@ -32,11 +32,13 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
     private final LruCache<Integer, Bitmap> thumbnailCache;
     private ExecutorService executorService;
     private Activity activity;
+    private String documentName;
 
-    public ImageGridAdapter(Activity activity, GridLayoutManager layoutManager, ArrayList<ImageData> imageList){
+    public ImageGridAdapter(Activity activity, GridLayoutManager layoutManager, ArrayList<ImageData> imageList, String documentName){
         this.imageList = imageList;
         this.activity = activity;
         this.layoutManager = layoutManager;
+        this.documentName = documentName;
 
         // Init cache
         ActivityManager am = (ActivityManager) activity.getSystemService(Context.ACTIVITY_SERVICE);
@@ -74,7 +76,7 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
                 holder.binding.image.setImageDrawable(new ColorDrawable(activity.getColor(R.color.l_windowBackground)));
             }
             holder.bind(link, executorService,
-                    new ImageTask(imageData, activity, recyclerView, "Biography of Khnumhotep, prince of Beni Hasan", imageSize, link.getId(), position, this));
+                    new ImageTask(imageData, activity, recyclerView, documentName, imageSize, link.getId(), position, this));
         }
     }
 

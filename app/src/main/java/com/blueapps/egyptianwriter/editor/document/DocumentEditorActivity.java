@@ -330,7 +330,9 @@ public class DocumentEditorActivity extends AppCompatActivity implements ImageBu
 
         // Init notes
         FragmentTransaction transaction1 = fragmentManager.beginTransaction();
-        transaction1.replace(notesContent.getId(), new ViewNotesFragment());
+        ViewNotesFragment viewNotesFragment = new ViewNotesFragment();
+        viewNotesFragment.setDocumentName(name);
+        transaction1.replace(notesContent.getId(), viewNotesFragment);
         transaction1.commit();
 
         ImageButtonGroup imageButtonGroup = new ImageButtonGroup();

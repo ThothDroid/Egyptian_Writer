@@ -32,6 +32,7 @@ public class ViewNotesFragment extends Fragment {
     private FragmentViewNotesBinding binding;
     private EditorViewModel viewModel;
     private ImageGridAdapter imageGridAdapter;
+    private String documentName;
 
     // Views
     private TextView notesText;
@@ -44,8 +45,6 @@ public class ViewNotesFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-
     }
 
     @Override
@@ -69,7 +68,7 @@ public class ViewNotesFragment extends Fragment {
         GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 4);
         imageRecycler.setLayoutManager(layoutManager);
         adaptGridMin(getContext(), imageRecycler, 120, layoutManager);
-        imageGridAdapter = new ImageGridAdapter(getActivity(), layoutManager, imageList);
+        imageGridAdapter = new ImageGridAdapter(getActivity(), layoutManager, imageList, documentName);
         imageRecycler.setAdapter(imageGridAdapter);
 
         // Make RecyclerView compatible with NestedScrollView
@@ -91,6 +90,10 @@ public class ViewNotesFragment extends Fragment {
         });
 
         return binding.getRoot();
+    }
+
+    public void setDocumentName(String documentName) {
+        this.documentName = documentName;
     }
 
     @Override
