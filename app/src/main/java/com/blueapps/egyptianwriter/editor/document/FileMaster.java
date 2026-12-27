@@ -369,16 +369,18 @@ public class FileMaster implements NotesListener {
             }
 
             // Notes
-            Document notes = notesManager.getNotes();
-            if (notes != null) {
-                Node noteNode;
-                if (notes.hasChildNodes()) {
-                    Element oldNotes = notes.getDocumentElement();
-                    noteNode = rootDocument.adoptNode(oldNotes.cloneNode(true));
-                } else {
-                    noteNode = rootDocument.createElement(TAG_NAME_NOTES);
+            if (notesManager != null) {
+                Document notes = notesManager.getNotes();
+                if (notes != null) {
+                    Node noteNode;
+                    if (notes.hasChildNodes()) {
+                        Element oldNotes = notes.getDocumentElement();
+                        noteNode = rootDocument.adoptNode(oldNotes.cloneNode(true));
+                    } else {
+                        noteNode = rootDocument.createElement(TAG_NAME_NOTES);
+                    }
+                    rootElement.appendChild(noteNode);
                 }
-                rootElement.appendChild(noteNode);
             }
 
             // MdC
