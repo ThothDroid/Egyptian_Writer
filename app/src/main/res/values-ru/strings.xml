@@ -87,4 +87,7 @@
     <string name="notes_text_hint"><![CDATA[Здесь есть место для заметок к этому документу. Например, переводы, ссылки на дополнительную информацию, сведения об авторских правах, имена переводчиков и информация об артефакте, на котором написаны эти иероглифы. Поддерживается базовое HTML-форматирование; транскрипции записывайте так: <t>mdw.w nTr</t>.]]></string>
     <string name="notes_text_title">Прикрепить заметки к документу:</string>
     <string name="notes_images_title">Прикрепить изображения к документу:</string>
+    <string name="notes_title_show_notes">Показать заметки</string>
+    <string name="notes_title">Заметки к этому документу:</string>
+    <string name="title_view_notes_images">Прикреплённые изображения:</string>
 </resources>
