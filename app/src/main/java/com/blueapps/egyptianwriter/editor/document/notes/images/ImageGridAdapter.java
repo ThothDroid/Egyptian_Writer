@@ -75,7 +75,7 @@ public class ImageGridAdapter extends RecyclerView.Adapter<ImageGridAdapter.Recy
             if (bitmap != null) {
                 holder.binding.image.setImageBitmap(bitmap);
             } else {
-                holder.binding.image.setImageDrawable(new ColorDrawable(activity.getColor(R.color.l_windowBackground)));
+                holder.binding.image.setImageDrawable(new ColorDrawable(activity.getColor(R.color.l_colorPrimaryDark)));
             }
             holder.bind(link, executorService,
                     new ImageTask(imageData, activity, recyclerView, documentName, imageSize, link.getId(), position, this));
