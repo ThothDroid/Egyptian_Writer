@@ -4,6 +4,7 @@ import static com.blueapps.egyptianwriter.layoutadapter.GridAdapter.adaptGridMin
 
 import android.os.Bundle;
 
+import androidx.constraintlayout.helper.widget.Grid;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -63,13 +64,14 @@ public class ViewNotesFragment extends Fragment {
 
         // init RecyclerView
         ArrayList<ImageData> imageList = viewModel.getFileMaster().getNotesManager().getImageLinks();
-        imageRecycler.setLayoutManager(new GridLayoutManager(getContext(), 4));
-        adaptGridMin(getContext(), imageRecycler, 120, (GridLayoutManager) imageRecycler.getLayoutManager());
-        imageRecycler.setAdapter(new ImageGridAdapter(getActivity(), imageList));
+
+        GridLayoutManager layoutManager = new GridLayoutManager(getContext(), 4);
+        imageRecycler.setLayoutManager(layoutManager);
+        adaptGridMin(getContext(), imageRecycler, 120, layoutManager);
+        imageRecycler.setAdapter(new ImageGridAdapter(getActivity(), layoutManager, imageList));
 
         // Make RecyclerView compatible with NestedScrollView
         imageRecycler.post(() -> {
-            GridLayoutManager layoutManager = (GridLayoutManager) imageRecycler.getLayoutManager();
             int spanCount = layoutManager.getSpanCount();
             int itemCount = imageRecycler.getAdapter().getItemCount();
 

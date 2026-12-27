@@ -54,13 +54,14 @@ public class NotesManager {
 
         // extract image links
         NodeList imageLinkNodes = notesElement.getElementsByTagName(TAG_NAME_NOTES_IMAGE_LINK);
+        int counter = 1;
         for (int i = 0; i < imageLinkNodes.getLength(); i++) {
             Node imageNode = imageLinkNodes.item(i);
             if (imageNode instanceof Element) {
                 Element imageElement = (Element) imageNode;
                 String source = imageElement.getAttribute(ATTR_IMAGE_LINK_SOURCE);
                 String name = imageElement.getAttribute(ATTR_IMAGE_LINK_NAME);
-                imageLinks.add(new ImageLink(source, name));
+                imageLinks.add(new ImageLink(source, name, counter));
             }
         }
 
