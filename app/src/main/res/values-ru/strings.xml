@@ -37,7 +37,7 @@
     <string name="menu_item_vocabulary">Слова</string>
     <string name="menu_item_dictionary">Словарь</string>
     <string name="menu_item_preferences">Настройки</string>
-    <string name="menu_item_about">О приложении</string>
+    <string name="menu_item_about">Об этом приложении</string>
     <string name="navigation_description_text"><i>Бесплатное приложение с открытым исходным кодом</i>\nАвтор: Georg Schierholt</string>
     <string name="about_version_name">Версия: %s</string>
     <string name="vocabulary">Слова</string>
